@@ -4,8 +4,8 @@
   "description": "A curated collection of mathematics, English, SAT, psychometric, and academic research resources.",
   "start_url": "./#library",
   "display": "standalone",
-  "background_color": "#f6f7fb",
-  "theme_color": "#f6f7fb",
+  "background_color": "#F3F7FB",
+  "theme_color": "#F3F7FB",
   "scope": "./",
   "icons": [
     {

@@ -1,4 +1,4 @@
-name: Browser UX Smoke Tests
+name: Learning Resources Browser Tests
 on:
   pull_request:
   push:
@@ -9,6 +9,7 @@ on:
       - '*.css'
       - 'version.json'
       - 'tests/browser-smoke.mjs'
+      - 'tests/resources-smoke.cjs'
       - 'scripts/build-static.mjs'
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
@@ -23,26 +24,26 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Install Playwright Chromium
+      - name: Install Chromium for Playwright
         run: |
           npm install --no-save --package-lock=false playwright esbuild@0.25.12
           npx playwright install --with-deps chromium
-      - name: Build and validate production bundle
+      - name: Build static Learning Resources website
         run: |
           node scripts/build-static.mjs
-          node --check dist/app.min.js
-      - name: Start static test server
+          node --check dist/resources-app.min.js
+      - name: Start test server
         run: |
-          python3 -m http.server 8765 --directory dist --bind 127.0.0.1 >/tmp/desca-browser-server.log 2>&1 &
-          echo $! > /tmp/desca-browser-server.pid
+          python3 -m http.server 8765 --directory dist --bind 127.0.0.1 >/tmp/learning-resources-server.log 2>&1 &
+          echo $! > /tmp/learning-resources-server.pid
           for i in {1..20}; do
             if curl -fsS http://127.0.0.1:8765/ >/dev/null; then exit 0; fi
             sleep 0.5
           done
-          cat /tmp/desca-browser-server.log
+          cat /tmp/learning-resources-server.log
           exit 1
-      - name: Run real-browser smoke tests
+      - name: Run interactive browser regression tests
         run: node tests/browser-smoke.mjs
-      - name: Show server logs if failed
+      - name: Show server logs on failure
         if: failure()
-        run: cat /tmp/desca-browser-server.log || true
+        run: cat /tmp/learning-resources-server.log || true

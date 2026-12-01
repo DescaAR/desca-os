@@ -1,4 +1,4 @@
-name: Validate Desca OS
+name: Validate Learning Resources
 on:
   push:
     branches: [main]
@@ -13,197 +13,21 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Check JavaScript syntax
+      - name: JavaScript syntax
         run: |
-          node --check app.js
+          node --check resources-app.js
+          node --check english-resources.js
+          node --check learning-library.js
           node --check math-hub.js
           node --check sat-hub.js
           node --check psikotes-hub.js
-          node --check learning-library.js
           node --check sw.js
-          node --check runtime-guard.js
-          node --check modules/growth-utils.js
-          node --check tests/runtime-smoke.js
-      - name: Runtime route smoke test
-        run: node tests/runtime-smoke.js
-      - name: Validate required files
+          node --check tests/resources-smoke.cjs
+      - name: Resource catalogue and migration checks
+        run: node tests/resources-smoke.cjs
+      - name: Verify deployment metadata
         run: |
-          test -f index.html
-          test -f runtime-guard.js
-          test -f sat-hub.js
-          test -f sat-hub.css
-          test -f psikotes-hub.js
-          test -f psikotes-hub.css
-          test -f learning-library.js
-          test -f learning-library.css
-          grep -q 'learning-library.js?v=108' index.html
-          grep -q 'learning-library.css?v=108' index.html
-          grep -q 'library:libraryPage' app.js
-          grep -q 'const BUILD_NUMBER=108' app.js
-          test -f ui-optimizations.css
-          test -f version.json
-          grep -q 'ui-optimizations.css?v=108' index.html
-          grep -q 'osQuickResourceLinks' app.js
-          grep -q 'OS_ACADEMIC_GROUPS' app.js
-          grep -q 'version.json?update-check' app.js
-          grep -q 'psikotes-hub.js?v=108' index.html
-          grep -q 'psikotes-hub.css?v=108' index.html
-          grep -q 'psikotes:psikotesPage' app.js
-          grep -q 'sat-hub.js?v=108' index.html
-          grep -q 'sat-hub.css?v=108' index.html
-          grep -q 'sat:satPage' app.js
-          grep -q '\[.sat.,.SAT.\]' app.js
-          test -f styles.css
+          test -f resources.css
           test -f manifest.webmanifest
-          test -f sw.js
-          test -f modules/growth-utils.js
-          grep -q 'modules/growth-utils.js' index.html
-          grep -q 'runtime-guard.js?v=108' index.html
-          grep -q 'DescaRuntimeGuard' runtime-guard.js
-          grep -q 'function taskXP' app.js
-          grep -q 'function activityXP' app.js
-          grep -q 'function nowNextCard' app.js
-          grep -q 'function nowNextPick' app.js
-          grep -q 'function startRoutineTimer' app.js
-          grep -q 'const DESCA_GOAL_BASELINE' app.js
-          grep -q 'function installDescaGoalBaseline' app.js
-          grep -q 'const DESCA_CALENDAR_BASELINE' app.js
-          grep -q 'function installCalendarBaseline' app.js
-          grep -q 'const PRAYER_KEYS' app.js
-          grep -q 'function prayerTrackerCard' app.js
-          grep -q 'const WORK_CATEGORIES' app.js
-          grep -q 'function workPage' app.js
-          grep -q 'function workJobForm' app.js
-          grep -q 'function englishPage' app.js
-          grep -q 'function englishSiteForm' app.js
-          grep -q 'function englishSessionForm' app.js
-          grep -q 'S.meta.version=38' app.js
-          grep -q 'S.meta.version=39' app.js
-          grep -q 'const ENGLISH_SITE_CATALOG' app.js
-          grep -q 'englishCriteriaFilter' app.js
-          grep -q 'const SPORT_TYPES' app.js
-          grep -q 'function sportsPage' app.js
-          grep -q 'function sportsForm' app.js
-          grep -q 'todayMoreOpen' app.js
-          grep -q 'function syncPomodoroDraft' app.js
-          grep -q 'S.meta.version=36' app.js
-          grep -q 'S.meta.version=37' app.js
-          grep -q 'data-chart-point' app.js
-          grep -q 'chart-tooltip' ui-v21.css
-          grep -q 'desca-os-today-more-open' app.js
-          grep -q 'function syncWorkPaymentFinance' app.js
-          grep -q 'function ensurePrayerTimes' app.js
-          grep -q 'GOOGLE_SESSION_KEY' app.js
-          grep -q 'function saveGoogleClientId' app.js
-          grep -q 'Unified typography system' ui-v21.css
-          grep -q 'const CONSISTENCY_TIERS' app.js
-          grep -q 'function consistencyBadgeSection' app.js
-          grep -q 'Consistency badge system' ui-v21.css
-          grep -q 'const DILIGENCE_RANKS' app.js
-          grep -q 'function diligenceMainBadgeCard' app.js
-          grep -q 'function requestGoogleToken' app.js
-          grep -q 'function googleFriendlyError' app.js
-          grep -q 'Google OAuth diagnostics' ui-v21.css
-          grep -q 'Productivity RPG system' ui-v21.css
-          grep -q 'Paper Library PDF attachments' ui-v21.css
-          grep -q 'function openPaperPDF' app.js
-          grep -q 'function saveResearchPaperForm' app.js
-          grep -q 'function paperFilesDB' app.js
-          grep -q 'function syncGameRewards' app.js
-          grep -q 'function replanRemainingDay' app.js
-          grep -q 'function activityRadarSvg' app.js
-          grep -q 'function rankUpOverlayHtml' app.js
-          grep -q 'function seasonRankData' app.js
-          grep -q 'function dailyQuestData' app.js
-          grep -q 'Aggregate diligence rank' ui-v21.css
-          grep -q 'Research Intelligence and OS expansion' ui-v21.css
-          grep -q 'notificationBell' index.html
-          grep -q 'Personal OS intelligence layer' ui-v21.css
-          grep -q 'function projectAutopilot' app.js
-          grep -q 'function decomposeGoal' app.js
-          grep -q 'function relationInspector' app.js
-          grep -q 'function paperMarksHtml' app.js
-          grep -q 'function universalCaptureSubmit' app.js
-          grep -q 'function focusCockpitMarkup' app.js
-          grep -q 'function weeklyPlanningModal' app.js
-          grep -q 'function openCopilot' app.js
-          grep -q 'function dataQualityIssues' app.js
-          grep -q 'function systemDiagnostics' app.js
-          grep -q 'function encryptBackupObject' app.js
-          grep -q 'function collectFullBackupBundle' app.js
-          grep -q 'function notificationsPage' app.js
-          grep -q 'function deadlineCenterPage' app.js
-          grep -q 'function academicPage' app.js
-          grep -q 'const BUILD_NUMBER=108' app.js
-          grep -q 'function descaScoreData' app.js
-          grep -q 'function scheduleConflictData' app.js
-          grep -q 'function taskPriorityParts' app.js
-          grep -q 'function energyPlanningProfile' app.js
-          grep -q 'function globalHeatmapCard' app.js
-          grep -q 'function lifeBalanceCard' app.js
-          grep -q 'function weeklyIntelligenceCard' app.js
-          grep -q 'function monthlyYearReviewCard' app.js
-          grep -q 'function academicCourseForecast' app.js
-          grep -q 'function semesterControlCenterCard' app.js
-          grep -q 'function masteryTreeCard' app.js
-          grep -q 'function deadlineRiskRows' app.js
-          grep -q 'function weeklyCapacityData' app.js
-          grep -q 'function smartInboxCard' app.js
-          grep -q 'function dayClosureCard' app.js
-          grep -q 'function openProjectWorkspace' app.js
-          grep -q 'function finishFocusSession' app.js
-          grep -q 'function lifeMilestoneCard' app.js
-          grep -q 'function seasonCommandCard' app.js
-          grep -q 'function openScenarioSimulator' app.js
-          grep -q 'function dataConfidenceCard' app.js
-          grep -q 'function processLaunchIntent' app.js
-          grep -q 'const SMART_MONTHS' app.js
-          grep -q 'function parseSmartCapture' app.js
-          grep -q 'const PAGE_GUIDES' app.js
-          grep -q 'function openPageGuide' app.js
-          grep -q 'function showGuideStep' app.js
-          grep -q 'function booksPage' app.js
-          grep -q 'function readingCommandCard' app.js
-          grep -q 'function readingForecastCard' app.js
-          grep -q 'function readingQueueCard' app.js
-          grep -q 'function quickBookPages' app.js
-          grep -q 'function startBook' app.js
-          grep -q 'v71 — Premium Reading Command Center' ui-v21.css
-          grep -q 'function bookPace' app.js
-          grep -q 'function weeklyResetModal' app.js
-          grep -q 'function decisionMemoryCard' app.js
-          grep -q 'function planningHorizonCard' app.js
-          grep -q 'function importCenterModal' app.js
-          grep -q 'function openSmartCopilot' app.js
-          grep -q 'function relationshipSuggestionData' app.js
-          grep -q 'function auditTrailCard' app.js
-          grep -q 'function readingTrendCard' app.js
-          grep -q 'function readingHighlightsCard' app.js
-          grep -q 'function experienceSettingsCard' app.js
-          grep -q 'function copilotRemoteActions' app.js
-          grep -q 'function parseGPX' app.js
-          grep -q 'function parseICSDateTime' app.js
-          grep -q 'v70 — Books OS + Control Layer' ui-v21.css
-          grep -q 'Desca OS v86' ui-v21.css
-          grep -q 'ui-v21.css?v=108' index.html
-          grep -q 'id="mobileFab"' index.html
-          grep -q '"short_name":"Books"' manifest.webmanifest
-          grep -q 'v62 — Guided UX + modern input system' ui-v21.css
-          grep -q 'id="pageGuideDrawer"' index.html
-          grep -q 'v60 — Autonomy Suite' ui-v21.css
-          grep -q '"share_target"' manifest.webmanifest
-          grep -q 'v50 — Intelligence Suite' ui-v21.css
-          grep -q 'function syncVaultToDrive' app.js
-          grep -q 'function syncPaperPDFToDrive' app.js
-          grep -q 'function vaultPage' app.js
-          grep -q 'function morningCommandScreen' app.js
-          grep -q 'function recoveryGuardData' app.js
-          grep -q 'function timelinePage' app.js
-          grep -q 'function seasonHistoryCard' app.js
-          grep -q 'function achievementShowcaseCard' app.js
-          grep -q 'function goalForecast' app.js
-          grep -q 'function projectHealth' app.js
-          grep -q 'function readingQueueCard' app.js
-          grep -q 'function researchKnowledgeGraph' app.js
-          grep -q 'function openCitationManager' app.js
-          grep -q 'function openPaperReader' app.js
+          test -f scripts/build-static.mjs
+          node --input-type=module -e 'import {readFileSync} from "node:fs";const v=JSON.parse(readFileSync("version.json","utf8")).build;const index=readFileSync("index.html","utf8");if(!index.includes("resources-app.js?v="+v))process.exit(1)'

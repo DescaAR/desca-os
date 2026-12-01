@@ -83,7 +83,7 @@ function applyTheme(){
  const toggle=$('#themeToggle');
  toggle.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');
  $('#themeGlyph').textContent=theme==='dark'?'☀':'☾';
- const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#0b1526':'#f6f8fc';
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#09182F':'#F3F7FB';
 }
 function catalogueStats(items){
  $('#totalResources').firstChild.textContent=String(items.length);
@@ -93,21 +93,11 @@ function catalogueStats(items){
  $('#headerSavedCount').textContent=String(fav);
 }
 function subjectGrid(items){
- const descriptions={
-  math:'Proof, theory & discovery',
-  english:'Language, fluency & expression',
-  sat:'Preparation with purpose',
-  psikotes:'Reasoning & cognitive aptitude',
-  research:'Literature, ideas & inquiry'
- };
- const symbols={math:'∑',english:'Aa',sat:'S·A·T',psikotes:'Ψ',research:'⌘'};
- $('#disciplineGrid').innerHTML=subjects.map((c,index)=>{
+ const descriptions={math:'Proof, theory & discovery',english:'Language, fluency & expression',sat:'Examination preparation',psikotes:'Reasoning & cognitive aptitude',research:'Literature, ideas & inquiry'};
+ const symbols={math:'∑',english:'EN',sat:'SAT',psikotes:'Ψ',research:'AI'};
+ $('#disciplineGrid').innerHTML=subjects.map(c=>{
   const count=items.filter(item=>item.category===c.id).length;
-  return '<button type="button" class="discipline-card discipline-'+escapeHtml(c.id)+'" data-filter="'+escapeHtml(c.id)+'">'+
-   '<span class="discipline-card-top"><span class="discipline-index">0'+(index+1)+' / LEARNING AREA</span><span class="discipline-arrow" aria-hidden="true">↗</span></span>'+
-   '<span class="discipline-glyph" aria-hidden="true">'+escapeHtml(symbols[c.id])+'</span>'+
-   '<span class="discipline-copy"><strong>'+escapeHtml(c.label)+'</strong><small>'+escapeHtml(descriptions[c.id])+'</small></span>'+
-   '<span class="discipline-count">'+count+' curated sources <span aria-hidden="true">↗</span></span></button>';
+  return '<button type="button" class="discipline-card discipline-'+escapeHtml(c.id)+'" data-filter="'+escapeHtml(c.id)+'"><span class="discipline-glyph" aria-hidden="true">'+escapeHtml(symbols[c.id])+'</span><span class="discipline-copy"><strong>'+escapeHtml(c.label)+'</strong><small>'+escapeHtml(descriptions[c.id])+'</small></span><span class="discipline-count">'+count+'<small>sources</small></span><span class="discipline-arrow" aria-hidden="true">›</span></button>';
  }).join('');
 }
 function filterChips(){

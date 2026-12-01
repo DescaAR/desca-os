@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f8fc">
+  <meta name="theme-color" content="#F3F7FB">
   <meta name="description" content="Desca Learning Resources — a curated, searchable directory of mathematics, academic English, SAT, psychometric assessments, and research resources.">
   <title>Desca Resources — Discover More, Learn Deeper</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="resources.css?v=112">
-  <script src="math-hub.js?v=112" defer></script>
-  <script src="sat-hub.js?v=112" defer></script>
-  <script src="psikotes-hub.js?v=112" defer></script>
-  <script src="english-resources.js?v=112" defer></script>
-  <script src="learning-library.js?v=112" defer></script>
-  <script src="resources-app.js?v=112" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="resources.css?v=113">
+  <script src="math-hub.js?v=113" defer></script>
+  <script src="sat-hub.js?v=113" defer></script>
+  <script src="psikotes-hub.js?v=113" defer></script>
+  <script src="english-resources.js?v=113" defer></script>
+  <script src="learning-library.js?v=113" defer></script>
+  <script src="resources-app.js?v=113" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#resources">Skip to resource explorer</a>
@@ -26,7 +26,7 @@
       <div class="header-inner">
         <a class="brand" href="#library" id="brandLink" aria-label="Desca Learning Resources home">
           <span class="brand-icon" aria-hidden="true">D<span class="brand-dot"></span></span>
-          <span class="brand-text"><strong>desca<span> / resources</span></strong><small>INDEPENDENT LEARNING DIRECTORY</small></span>
+          <span class="brand-text"><strong>Desca Resources</strong><small>Discover More, Learn Deeper.</small></span>
         </a>
         <nav class="subject-nav" aria-label="Learning disciplines" id="subjectNav"></nav>
         <div class="header-actions">
@@ -53,31 +53,15 @@
             <div class="hero-suggestions"><span>EXPLORE</span><button type="button" data-filter="math">Mathematics</button><button type="button" data-filter="english">English</button><button type="button" data-filter="research">Research & AI</button></div>
           </div>
           <div class="hero-panel" aria-label="Learning collection overview">
-            <div class="hero-panel-top"><span class="panel-status"><span class="status-light"></span> YOUR KNOWLEDGE INDEX</span><span class="panel-orbit" aria-hidden="true">✳</span></div>
-            <div class="hero-orbit" aria-hidden="true">
-              <div class="orbit-ring orbit-one"></div><div class="orbit-ring orbit-two"></div>
-              <div class="orbit-core">∑</div>
-              <div class="orbit-tag tag-one">f(x)</div>
-              <div class="orbit-tag tag-two">Aa</div>
-              <div class="orbit-tag tag-three">∞</div>
-            </div>
-            <div class="hero-panel-content">
-              <div class="hero-numeral" id="totalResources">0<span>+</span></div>
-              <span class="hero-numeral-caption">curated learning resources</span>
-              <div class="hero-divider"></div>
-              <div class="hero-panel-bottom"><span><strong id="totalDisciplines">5</strong> disciplines</span><span><strong id="totalFavourites">0</strong> favourites</span></div>
-            </div>
+            <div class="hero-panel-top"><span class="panel-status">LEARNING COLLECTION</span><span id="totalResources" class="index-total">0<span> sources</span></span></div>
+            <h2>Choose a discipline</h2>
+            <div class="discipline-grid" id="disciplineGrid"></div>
+            <div class="index-footer"><span><strong id="totalDisciplines">5</strong> disciplines · <strong id="totalFavourites">0</strong> favourites</span><button type="button" data-filter="all">View all resources →</button></div>
           </div>
         </section>
         <section class="daily-section section-block" aria-labelledby="daily-title">
           <div class="section-heading"><div><span class="section-kicker">DAILY DISCOVERY</span><h2 id="daily-title">Resource of the Day</h2><p>One curated source each day. Explore something new at your own pace.</p></div><span class="daily-date" id="dailyDate"></span></div>
           <div id="dailyResource" class="daily-resource"></div>
-        </section>
-        <section class="disciplines section-block" aria-labelledby="disciplines-heading">
-          <div class="section-heading">
-            <div><span class="section-kicker">EXPLORE BY SUBJECT</span><h2 id="disciplines-heading">Where curiosity takes you.</h2><p>Five thoughtfully organised collections. Select a subject to begin exploring.</p></div>
-          </div>
-          <div class="discipline-grid" id="disciplineGrid"></div>
         </section>
         <section class="quick-section section-block" aria-labelledby="quick-heading">
           <div class="section-heading compact-heading">
@@ -91,9 +75,10 @@
         </section>
         <section class="explorer section-block" id="resources" aria-labelledby="explorer-heading">
           <div class="section-heading explorer-heading">
-            <div><span class="section-kicker">THE DIRECTORY</span><h2 id="explorer-heading">Every resource. One library.</h2><p>A searchable collection selected for depth, relevance, and practical value.</p></div>
+            <div><span class="section-kicker">LEARNING RESOURCES</span><h2 id="explorer-heading">Resource catalogue</h2><p>Find resources by discipline, topic, academic stage, and access conditions.</p></div>
             <button type="button" class="add-small" data-action="add">+ Add resource</button>
           </div>
+          <div class="catalogue-layout"><aside class="catalogue-sidebar" aria-label="Catalogue filters"><div class="filter-heading"><h3>Filters</h3><button type="button" id="resetFacets" class="filter-reset">Reset</button></div>
           <div class="search-row">
             <label class="search-box" for="resourceSearch"><span aria-hidden="true">⌕</span><input id="resourceSearch" type="search" placeholder="Search sources, concepts, and subjects…" autocomplete="off" spellcheck="false" aria-label="Search learning resources"><kbd>/</kbd></label>
             <label class="sort-label" for="sortResources"><span>ORDER</span><select id="sortResources" aria-label="Sort resources"><option value="recommended">Recommended</option><option value="alphabetical">Title A–Z</option></select></label>
@@ -103,10 +88,10 @@
             <label>Topic / focus<select id="topicFilter"><option value="">All topics</option></select></label>
             <label>Academic stage<select id="stageFilter"><option value="">All stages</option></select></label>
             <label>Access conditions<select id="accessFilter"><option value="">All access conditions</option></select></label>
-            <button type="button" class="filter-reset" id="resetFacets">Reset filters</button>
-          </div>
+          </div></aside><div class="catalogue-results">
           <div class="result-row"><div><strong id="resultCount">0 resources</strong><span id="activeDescription">All disciplines</span></div><button type="button" id="clearFilters" class="clear-link" hidden>Clear filters</button></div>
           <div class="resource-grid" id="resourceGrid" aria-live="polite" aria-relevant="additions text"></div>
+          </div></div>
         </section>
         <section class="companion-section section-block" aria-labelledby="companion-title">
           <div><span class="section-kicker">CONNECTED LEARNING</span><h2 id="companion-title">DMath Learning</h2><p>Practise mathematical problem solving through the dedicated competition archive, from primary school to university.</p></div>

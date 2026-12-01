@@ -327,3 +327,115 @@ html[data-theme=dark] .dialog-field input,html[data-theme=dark] .dialog-field se
  .hero-search-arrow,.discipline-card,.quick-card,.resource-card,.theme-toggle,.discipline-arrow{transition:none!important}
  .hero-search-arrow:hover,.discipline-card:hover,.quick-card:hover,.resource-card:hover,.theme-toggle:hover{transform:none!important}
 }
+
+
+/* v111 — DMath Learning colour system (app/globals.css, github-pages-static).
+   Shared brand tokens; existing editorial layout, spacing and typography remain unchanged. */
+:root{
+ --deep:#061B3E;--navy:#0B2D6B;--blue:#1565D8;--cyan:#00C2FF;
+ --bg:#F3F7FB;--surface:#FFFFFF;--subtle:#F8FBFE;--text:#1F2A44;
+ --muted:#64748B;--line:#DDE7F2;--accent:#1565D8;--accent-hover:#0F57C1;
+ --accent-soft:#E7F2FF;--focus:rgba(0,194,255,.45);
+ --shadow:0 18px 55px rgba(6,27,62,.06);
+ --success:#10B981;--warning:#F59E0B;--error:#EF4444;
+}
+html[data-theme=dark]{
+ --bg:#0A234B;--surface:#061B3E;--subtle:#0A234B;--text:#E7EEF8;
+ --muted:#9DB0C8;--line:#193B69;--accent:#6BDEFF;--accent-hover:#A3E9FF;
+ --accent-soft:#103565;--focus:rgba(0,194,255,.55);
+ --shadow:0 14px 34px rgba(0,0,0,.12);
+}
+::selection{background:rgba(0,194,255,.22);color:var(--text)}
+.site-header{background:rgba(255,255,255,.94);border-color:var(--line)}
+html[data-theme=dark] .site-header{background:rgba(6,27,62,.94)}
+.brand-icon,html[data-theme=dark] .brand-icon{background:var(--navy);box-shadow:0 7px 18px rgba(6,27,62,.14)}
+.brand-dot{background:var(--cyan)}
+.brand-text strong{color:var(--deep)}
+html[data-theme=dark] .brand-text strong{color:#fff}
+.brand-text strong span,html[data-theme=dark] .brand-text strong span{color:var(--muted)}
+.saved-link span,html[data-theme=dark] .saved-link span{background:var(--accent-soft);color:var(--accent)}
+.hero-main,html[data-theme=dark] .hero-main{
+ background:radial-gradient(ellipse at 91% -18%,rgba(0,194,255,.10),transparent 49%),linear-gradient(146deg,var(--surface) 62%,var(--subtle));
+ border-color:var(--line);
+}
+.hero-main::before{border-color:rgba(21,101,216,.12)}
+.eyebrow,html[data-theme=dark] .eyebrow,.section-kicker{color:var(--accent)}
+.eyebrow-dot{background:var(--cyan);box-shadow:0 0 0 4px rgba(0,194,255,.12)}
+.hero h1{color:var(--deep)}
+html[data-theme=dark] .hero h1{color:#fff}
+.hero h1 em{background-image:linear-gradient(105deg,#0B2D6B,#1565D8 80%,#1565D8)}
+html[data-theme=dark] .hero h1 em{background-image:linear-gradient(105deg,#6BDEFF,#00C2FF)}
+.hero-main>p,html[data-theme=dark] .hero-main>p{color:var(--muted)}
+.hero-search,html[data-theme=dark] .hero-search{background:var(--surface);border-color:var(--line);box-shadow:0 12px 30px rgba(6,27,62,.06)}
+.hero-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,194,255,.15)}
+.hero-search input,html[data-theme=dark] .hero-search input{color:var(--text)}
+.hero-search input::placeholder,html[data-theme=dark] .hero-search input::placeholder,.hero-search>svg,html[data-theme=dark] .hero-search svg{color:var(--muted)}
+.hero-search-arrow,.add-small,.dialog-save,html[data-theme=dark] .add-small{
+ background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 7px 20px rgba(21,101,216,.18)
+}
+.hero-search-arrow:hover,.add-small:hover,.dialog-save:hover{background:#0F57C1;color:#fff;border-color:#0F57C1}
+.hero-suggestions>span,html[data-theme=dark] .hero-suggestions>span{color:var(--muted)}
+.hero-suggestions button,html[data-theme=dark] .hero-suggestions button{background:var(--subtle);border-color:var(--line);color:var(--text)}
+.hero-suggestions button:hover,html[data-theme=dark] .hero-suggestions button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.hero-panel,html[data-theme=dark] .hero-panel{
+ background:radial-gradient(circle at 78% 30%,rgba(0,194,255,.20),transparent 38%),linear-gradient(145deg,var(--deep),var(--navy));
+ border-color:#193B69;box-shadow:0 20px 60px rgba(6,27,62,.15)
+}
+.hero-panel::before{background-image:linear-gradient(rgba(0,194,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,.12) 1px,transparent 1px)}
+.panel-status,.hero-panel-bottom{color:#C7D6EA}
+.panel-orbit,.hero-numeral span{color:#6BDEFF}
+.status-light{background:var(--cyan);box-shadow:0 0 0 5px rgba(0,194,255,.12)}
+.orbit-ring{border-color:rgba(107,222,255,.3);box-shadow:none}
+.orbit-one::after{background:var(--cyan);box-shadow:0 0 17px rgba(0,194,255,.6)}
+.orbit-core{background:linear-gradient(155deg,#1565D8,#0B2D6B);border-color:rgba(107,222,255,.36);box-shadow:0 20px 46px rgba(6,27,62,.24)}
+.orbit-tag{background:rgba(107,222,255,.10);border-color:rgba(107,222,255,.26);color:#E7EEF8}
+.hero-numeral-caption{color:#C7D6EA}
+.hero-divider{background:rgba(231,238,248,.18)}
+/* All five disciplines share the blue family; identity comes from symbols and layout. */
+.discipline-card{color:var(--text);border-color:var(--line)}
+.discipline-math{background:linear-gradient(135deg,#E7F2FF,#DDEBFA);border-color:#DDE7F2}
+.discipline-english{background:linear-gradient(135deg,#E8F8FF,#DDF3FC);border-color:#DDE7F2}
+.discipline-sat,.discipline-psikotes,.discipline-research{background:linear-gradient(135deg,var(--surface),var(--subtle));border-color:var(--line)}
+.discipline-card-top,.discipline-card small,.discipline-count{color:var(--muted)}
+.discipline-card:hover{border-color:#B8D0EE;box-shadow:0 14px 36px rgba(6,27,62,.08)}
+.discipline-arrow{background:var(--surface);border-color:var(--line);color:var(--navy)}
+.discipline-count{border-color:var(--line)}
+.discipline-card .discipline-glyph{color:var(--blue)!important}
+html[data-theme=dark] .discipline-card{color:var(--text);border-color:var(--line)}
+html[data-theme=dark] .discipline-math{background:linear-gradient(135deg,#0B2D6B,#103565)}
+html[data-theme=dark] .discipline-english{background:linear-gradient(135deg,#0A234B,#103B64)}
+html[data-theme=dark] .discipline-sat,html[data-theme=dark] .discipline-psikotes,html[data-theme=dark] .discipline-research{background:linear-gradient(135deg,var(--surface),var(--subtle))}
+html[data-theme=dark] .discipline-card-top,html[data-theme=dark] .discipline-card small,html[data-theme=dark] .discipline-count{color:var(--muted)}
+html[data-theme=dark] .discipline-arrow{color:#E7EEF8;background:var(--surface);border-color:var(--line)}
+html[data-theme=dark] .discipline-card .discipline-glyph{color:#6BDEFF!important}
+.quick-card,html[data-theme=dark] .quick-card{background:var(--surface);border-color:var(--line)}
+.quick-card:hover{border-color:#B8D0EE;box-shadow:0 14px 36px rgba(6,27,62,.08)}
+.quick-icon,.quick-icon.recent,.quick-icon.favourites,html[data-theme=dark] .quick-icon.advanced,html[data-theme=dark] .quick-icon.recent,html[data-theme=dark] .quick-icon.favourites{
+ background:var(--accent-soft);color:var(--accent)
+}
+.explorer,html[data-theme=dark] .explorer{background:var(--surface);border-color:var(--line)}
+.search-box,.sort-label,html[data-theme=dark] .search-box,html[data-theme=dark] .sort-label{background:var(--subtle);border-color:var(--line)}
+.search-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,194,255,.15)}
+.search-box input,html[data-theme=dark] .search-box input{color:var(--text)}
+.search-box input::placeholder,html[data-theme=dark] .search-box input::placeholder{color:var(--muted)}
+.filter-chip,html[data-theme=dark] .filter-chip{background:var(--subtle);border-color:var(--line);color:var(--muted)}
+.filter-chip[aria-pressed=true],html[data-theme=dark] .filter-chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.filter-chip:hover,html[data-theme=dark] .filter-chip:hover{color:var(--accent);border-color:var(--accent)}
+.filter-chip[aria-pressed=true]:hover,html[data-theme=dark] .filter-chip[aria-pressed=true]:hover{color:#fff}
+.resource-card,html[data-theme=dark] .resource-card{background:var(--surface);border-color:var(--line)}
+.resource-card:hover,html[data-theme=dark] .resource-card:hover{border-color:#B8D0EE;box-shadow:0 14px 36px rgba(6,27,62,.08)}
+.resource-card .resource-monogram,.resource-card:nth-child(n) .resource-monogram,html[data-theme=dark] .resource-card:nth-child(n) .resource-monogram{
+ background:var(--accent-soft);color:var(--accent)
+}
+.resource-tag,html[data-theme=dark] .resource-tag{color:var(--accent);background:var(--accent-soft)}
+.resource-tag.muted,html[data-theme=dark] .resource-tag.muted{color:var(--muted);background:var(--subtle)}
+.resource-bottom a,html[data-theme=dark] .resource-bottom a{color:var(--accent)}
+.resource-bottom a:hover,html[data-theme=dark] .resource-bottom a:hover{color:var(--accent-hover)}
+.favourite-button[aria-pressed=true],html[data-theme=dark] .favourite-button[aria-pressed=true]{
+ background:rgba(245,158,11,.12);color:#B66E00;border-color:rgba(245,158,11,.35)
+}
+html[data-theme=dark] .favourite-button[aria-pressed=true]{color:#FBBF24}
+.empty-state,html[data-theme=dark] .empty-state{background:var(--subtle);border-color:var(--line)}
+.add-dialog,html[data-theme=dark] .add-dialog{background:var(--surface);border-color:var(--line)}
+.dialog-field input,.dialog-field select,html[data-theme=dark] .dialog-field input,html[data-theme=dark] .dialog-field select{background:var(--subtle);border-color:var(--line);color:var(--text)}
+.dialog-message{color:var(--error)}

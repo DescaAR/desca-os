@@ -1,7 +1,7 @@
 {
   "app": "Desca Learning Resources",
-  "build": 111,
-  "version": "111",
+  "build": 112,
+  "version": "112",
   "released": "2026-12-02",
-  "notes": "Unified light and dark colour palette with DMath Learning's modern-ui and experience-ui design tokens, retaining the v110 layout."
+  "notes": "DMath Learning palette and feature adaptations: discipline navigation, daily resource, topic, academic stage and access filters, resource details and companion competition archive link."
 }

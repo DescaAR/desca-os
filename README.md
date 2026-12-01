@@ -1,86 +1,71 @@
-# Desca OS
+# Desca Learning Resources
 
-**Learn. Track. Grow.**
+A focused, single-page directory for discovering and saving high-quality learning resources. This website replaces the previous Desca OS dashboard without deleting existing browser records or Git history.
 
-Desca OS is a streamlined, local-first learning library and personal workspace. It brings together advanced academic resources, postgraduate preparation, selected activity records, and useful financial and work information—without requiring daily schedules or task administration.
+**[Open the website](https://descaar.github.io/desca-os/)**
 
-## What to expect
+## Learning disciplines
 
-The principal navigation deliberately contains **five hubs**:
+- **Mathematics:** foundational concepts, postgraduate study, proof-oriented material, and specialist research
+- **English Language:** general proficiency, academic English, IELTS/TOEFL preparation, and practical exercises
+- **Digital SAT:** official preparation material, full-length practice, and complementary learning websites
+- **Psychometric Tests:** numerical, verbal, logical, abstract, and aptitude assessments
+- **Research & AI:** scholarly discovery, mathematical literature, citation resources, and AI-supported research tools
 
-| Hub | Primary purpose |
-| --- | --- |
-| **Home** | Postgraduate preparation, meaningful progress, and direct access to frequently used learning resources |
-| **Goals** | Master's degree preparation, prospective universities, scholarships, and application documents |
-| **Learning** | A consolidated directory for Mathematics, English, SAT preparation, psychometric reasoning, and Research & AI |
-| **Lifestyle** | Selected personal records, including exercise, reading, wellbeing, and prayer |
-| **Finance & Work** | Financial records, workstreams, payments, and related insights |
+The original Mathematics, SAT and Psychometric site catalogues remain in `math-hub.js`, `sat-hub.js`, and `psikotes-hub.js`. The 37 English websites from the previous application are preserved separately in `english-resources.js`. The `learning-library.js` catalogue consolidates and de-duplicates these collections.
 
-The Learning Library is available at `/#library`. It integrates the existing subject catalogues without duplicating their entries. Search resources by name or topic; use subject, advanced-study, recent, or favourites filters; and sort the results by recommendation or alphabetical order. A three-stage academic pathway connects mathematical foundations, postgraduate study, and original research.
+## Features
 
-You can **open a source**, **favourite it**, or **save a personal link**. Recently accessed links and existing subject-specific favourites are reflected in the integrated collection. Access conditions and fees are indicative; verify current terms with each provider.
+Search resources instantly, filter by discipline, choose Advanced Study, view recently visited sources, save favourites, and add your own website in three fields. All navigation remains on a single page, with a responsive layout and light/dark appearance.
 
-Specialised study tools and older workspaces remain accessible where relevant. Their existence does not make tasks, calendars, recurring plans, or deadlines compulsory. The main navigation intentionally avoids separate task and scheduling hubs.
+No task lists, productivity dashboard, schedule, finance tracker, work log, prayer tracker, Pomodoro timer, goal tracker, reminders, notification requests, or calendar integrations appear in the new application.
 
-## Design principles
+## Local data and compatibility
 
-- **Minimal navigation:** keep the primary experience focused on five hubs rather than proliferating pages.
-- **Low-friction interactions:** prioritise one-click filters, favourites, shortcuts, and reusable records.
-- **Academic depth:** retain research-grade resources, not merely beginner tutorials.
-- **Accessible presentation:** readable light and dark themes, keyboard focus indicators, responsive layouts, and reduced-motion support.
-- **English-language interface:** interface copy is designed for clear, sophisticated academic English. Provider names and personal content retain their original forms.
-- **Local-first data:** the application remains useful without a login or an always-on service.
+The original application data is stored in `localStorage["desca-os-state-v1"]`. **The new website never writes to or deletes this key.** On first visit it imports the existing resource-related favourites, recently opened resources, and personal links into the independent `desca-learning-resources-v1` key. It also reads any previous English website customisations when available.
+
+After migration, new learning preferences and added resources are saved only to the new key. Both remain local to the current browser and device. If privacy settings, a browser reset, or a new device clears browser storage, locally saved learning preferences may not transfer automatically.
+
+Old application files remain in the Git repository for recovery and historical reference, but the production bundle no longer executes `app.js` or the older productivity interface.
 
 ## Run locally
-
-The frontend is static and requires no package manager or build command.
 
 ```bash
 python3 -m http.server 3000
 ```
 
-Visit `http://localhost:3000`. Serve the files over HTTP rather than opening `index.html` directly, particularly when testing service-worker behaviour.
+Open `http://localhost:3000/`. This frontend uses static HTML, CSS and JavaScript.
 
-## Verification
-
-Syntax checks and basic runtime tests can be invoked from the repository root:
+## Checks
 
 ```bash
-node --check app.js
+node --check resources-app.js
 node --check learning-library.js
-node --check sw.js
-node tests/runtime-smoke.js
+node tests/resources-smoke.cjs
 ```
 
-An additional browser smoke test is provided in `tests/browser-smoke.mjs` and exercised through GitHub Actions with Playwright. It checks representative navigation, learning resources, persistence, themes, and mobile layouts.
+The GitHub Actions validation checks syntax and the source catalogue. Playwright's Chromium workflow builds the production bundle and tests resource discovery, saved links, favourites, persistence, dark mode and mobile layout.
 
-## Data storage and privacy
+The production bundle is created with:
 
-The principal application state is stored in the browser using `localStorage`. You can export and import a JSON backup. An optional Supabase integration supports authenticated cloud storage when configured by the user. Never place an administrative or service-role API key in frontend code.
+```bash
+npm install --no-save --package-lock=false esbuild@0.25.12
+node scripts/build-static.mjs
+```
 
-The application does **not** require Google Calendar integration. Some optional legacy Google Tasks or Drive backup workflows may remain in the codebase; they are not part of the streamlined main navigation.
+GitHub Pages automatically publishes the static `dist/` directory when `main` is updated.
 
-## Offline use and updates
+## Principal files
 
-Desca OS is a progressive web app with a service worker. Core static assets are cached for offline access after a successful visit. The service worker only intercepts same-origin static assets and page navigations; it does not cache third-party learning sites. When a script or stylesheet is unavailable offline and was not previously cached, it reports a failed request rather than returning an HTML page as if it were JavaScript or CSS.
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Landing page, resource explorer, and add-resource dialog |
+| `resources.css` | Responsive light/dark design system |
+| `resources-app.js` | Search, filters, favourites, recent history, storage, theme and form interactions |
+| `learning-library.js` | Cross-discipline catalogue, URL validation, favourite/filter helpers |
+| `english-resources.js` | Preserved English learning directory |
+| `math-hub.js`, `sat-hub.js`, `psikotes-hub.js` | Existing source directories |
+| `sw.js` | Same-origin offline asset caching, without reminders |
+| `scripts/build-static.mjs` | Minified production bundle |
 
-Static assets are versioned to reduce stale-cache conflicts after deployment.
-
-## Deployment
-
-This repository can be hosted as a static project on GitHub Pages, Vercel, Netlify, or another static host. For Vercel, select **Other / Static**, leave the build command empty, and use the repository root as the output directory.
-
-## Repository structure
-
-- `index.html` — accessible application shell
-- `app.js` — application state, routing, and feature integration
-- `learning-library.js` and `learning-library.css` — unified resource catalogue, pathways, filters, and styles
-- `math-hub.*`, `sat-hub.*`, `psikotes-hub.*` — subject-specific resources
-- `styles.css`, `ui-v21.css`, `ui-optimizations.css` — shared visual foundations and interface refinements
-- `sw.js` — offline caching and related service-worker functionality
-- `tests/` — runtime and browser regression checks
-- `version.json` — application version metadata
-
-## Contributing
-
-Keep changes focused, preserve existing local user records, and avoid expanding the main navigation unnecessarily. New features should improve independent learning or a concrete workflow rather than introduce additional administrative obligations.
+This is a learning-resource directory, not a substitute for validating the accuracy, accessibility, or current pricing of external websites.

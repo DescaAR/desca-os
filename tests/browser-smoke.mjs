@@ -18,6 +18,9 @@ try{
  await page.goto(origin+'#library',{waitUntil:'domcontentloaded'});
  await page.locator('.resource-card').first().waitFor();
  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ await page.evaluate(()=>document.fonts.ready);
+ const paletteLight=await page.evaluate(()=>{const css=getComputedStyle(document.documentElement);return ['--deep','--navy','--blue','--cyan','--bg','--surface','--accent'].map(key=>css.getPropertyValue(key).trim().toUpperCase())});
+ assert.deepEqual(paletteLight,['#061B3E','#0B2D6B','#1565D8','#00C2FF','#F3F7FB','#FFFFFF','#1565D8'],'DMath light colour tokens should match');
  assert.equal(await page.locator('.discipline-card').count(),5,'Five learning disciplines should be available');
  assert.ok(await page.locator('.resource-card').count()>=30,'The catalog should contain educational resources');
  assert.equal(await page.locator('#sideNav').count(),0,'Old sidebar must not appear');
@@ -62,6 +65,9 @@ try{
  // Switching themes should update document styling and persist.
  await page.locator('#themeToggle').click();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ await page.evaluate(()=>document.fonts.ready);
+ const paletteDark=await page.evaluate(()=>{const css=getComputedStyle(document.documentElement);return ['--deep','--navy','--blue','--cyan','--bg','--surface','--accent'].map(key=>css.getPropertyValue(key).trim().toUpperCase())});
+ assert.deepEqual(paletteDark,['#061B3E','#0B2D6B','#1565D8','#00C2FF','#0A234B','#061B3E','#6BDEFF'],'DMath dark colour tokens should match');
  await page.reload();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
  assert.ok((await page.locator('body').innerText()).includes('New Mathematics Collection'));

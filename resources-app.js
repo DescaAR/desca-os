@@ -46,7 +46,7 @@ function applyTheme(){
  const toggle=$('#themeToggle');
  toggle.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');
  $('#themeGlyph').textContent=theme==='dark'?'☀':'☾';
- const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#101827':'#f7f9fd';
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#0c1220':'#f6f7fb';
 }
 function catalogueStats(items){
  $('#totalResources').firstChild.textContent=String(items.length);
@@ -189,7 +189,7 @@ $('#heroSearch').addEventListener('input',event=>{
  updateResults();
 });
 $('#heroSearch').addEventListener('keydown',event=>{
- if(event.key==='Enter'){event.preventDefault();$('#resources').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(event.key==='Enter'){event.preventDefault();$('#resources').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 });
 $('#heroSearchSubmit').addEventListener('click',()=>$('#resources').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
 $('#sortResources').addEventListener('change',event=>{sort=event.target.value==='alphabetical'?'alphabetical':'recommended';save();updateResults()});

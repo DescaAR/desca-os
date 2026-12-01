@@ -26,7 +26,7 @@ const ordered=library.filtered(defaultState,items,'all','','alphabetical');
 assert.ok(ordered.every((x,i)=>i===0||ordered[i-1].title.localeCompare(x.title,'en',{sensitivity:'base'})<=0),'Alphabetical sorting should be stable');
 assert.equal(library.normalizeUrl('javascript:alert(1)'),'','Unsafe resource URLs must be rejected');
 const html=fs.readFileSync('index.html','utf8');
-for(const file of ['resources.css?v=111','resources-app.js?v=111','english-resources.js?v=111','learning-library.js?v=111']){
+for(const file of ['resources.css?v=112','resources-app.js?v=112','english-resources.js?v=112','learning-library.js?v=112']){
  assert.ok(html.includes(file),'Missing learning-only asset: '+file);
 }
 for(const legacy of ['src="app.js?v=','Log Activity','Postgraduate Preparation','data-route="goals"','id="sideNav"']){
@@ -35,5 +35,5 @@ for(const legacy of ['src="app.js?v=','Log Activity','Postgraduate Preparation',
 const worker=fs.readFileSync('sw.js','utf8');
 assert.ok(!worker.includes('checkReminderQueue')&&!worker.includes('showNotification'),'Legacy reminders must be disabled');
 const version=JSON.parse(fs.readFileSync('version.json','utf8'));
-assert.equal(version.build,111);
+assert.equal(version.build,112);
 console.log('Learning Resources checks passed: '+items.length+' resources, '+context.DescaEnglishResources.length+' English sites, five disciplines, favourites and custom links.');

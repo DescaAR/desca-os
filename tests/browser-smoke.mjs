@@ -23,7 +23,16 @@ try{
  assert.equal(await page.locator('#sideNav').count(),0,'Old sidebar must not appear');
  assert.equal(await page.locator('#quickAdd').count(),0,'Activity logging must not appear');
  assert.equal(await page.locator('#addDialog').count(),1);
- assert.ok((await page.locator('body').innerText()).includes('Learn without'));
+ assert.ok((await page.locator('body').innerText()).includes('Discover more.'));
+ assert.equal(await page.locator('#heroSearch').count(),1,'The hero must have a primary search field');
+ assert.equal(await page.locator('.hero-panel').count(),1,'The redesigned hero panel should render');
+ assert.equal(await page.locator('.resource-monogram').count(),await page.locator('.resource-card').count(),'Cards should have identifiable monograms');
+ await page.locator('#heroSearch').fill('Hatcher');
+ assert.equal(await page.locator('#resourceSearch').inputValue(),'Hatcher','The hero search must synchronise with the resource explorer');
+ assert.ok((await page.locator('#resourceGrid').innerText()).includes('Hatcher'),'Hero search must filter results immediately');
+ await page.locator('#heroSearch').fill('');
+ await page.locator('#heroSearchSubmit').click();
+ assert.ok(await page.locator('.resource-card').count()>10,'Hero search button should lead to a populated directory');
  assert.ok((await page.locator('#headerSavedCount').innerText())!=='0','Legacy favourites should migrate');
  // All filters remain immediately usable with a single click.
  await page.locator('.discipline-card[data-filter="math"]').click();
@@ -69,6 +78,12 @@ try{
  await page.locator('.filter-chip[data-filter="recent"]').click();
  assert.ok(await page.locator('.resource-card').count()>=1);
  // Mobile viewport: no horizontal overflow, search, filters and resources remain usable.
+ for(const width of [768,390,360]){
+  await page.setViewportSize({width,height:844});
+  await page.locator('#brandLink').scrollIntoViewIfNeeded();
+  const delta=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+  assert.ok(delta<=2,'Page must not overflow horizontally at '+width+'px: '+delta);
+ }
  await page.setViewportSize({width:390,height:844});
  await page.locator('#brandLink').scrollIntoViewIfNeeded();
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);

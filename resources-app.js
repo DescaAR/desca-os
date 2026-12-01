@@ -46,7 +46,7 @@ function applyTheme(){
  const toggle=$('#themeToggle');
  toggle.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');
  $('#themeGlyph').textContent=theme==='dark'?'☀':'☾';
- const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#101827':'#f7f9fd';
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#0c1220':'#f6f7fb';
 }
 function catalogueStats(items){
  $('#totalResources').firstChild.textContent=String(items.length);
@@ -56,10 +56,21 @@ function catalogueStats(items){
  $('#headerSavedCount').textContent=String(fav);
 }
 function subjectGrid(items){
- $('#disciplineGrid').innerHTML=subjects.map(c=>{
+ const descriptions={
+  math:'Proof, theory & discovery',
+  english:'Language, fluency & expression',
+  sat:'Preparation with purpose',
+  psikotes:'Reasoning & cognitive aptitude',
+  research:'Literature, ideas & inquiry'
+ };
+ const symbols={math:'∑',english:'Aa',sat:'S·A·T',psikotes:'Ψ',research:'⌘'};
+ $('#disciplineGrid').innerHTML=subjects.map((c,index)=>{
   const count=items.filter(item=>item.category===c.id).length;
-  const icon=c.id==='english'?'Aa':c.id==='sat'?'S':c.id==='psikotes'?'Ψ':c.id==='research'?'⌘':'∑';
-  return '<button type="button" class="discipline-card" data-filter="'+escapeHtml(c.id)+'"><span class="discipline-glyph" aria-hidden="true">'+icon+'</span><span class="discipline-arrow" aria-hidden="true">↗</span><strong>'+escapeHtml(c.label)+'</strong><small>'+count+' sources</small></button>'
+  return '<button type="button" class="discipline-card discipline-'+escapeHtml(c.id)+'" data-filter="'+escapeHtml(c.id)+'">'+
+   '<span class="discipline-card-top"><span class="discipline-index">0'+(index+1)+' / LEARNING AREA</span><span class="discipline-arrow" aria-hidden="true">↗</span></span>'+
+   '<span class="discipline-glyph" aria-hidden="true">'+escapeHtml(symbols[c.id])+'</span>'+
+   '<span class="discipline-copy"><strong>'+escapeHtml(c.label)+'</strong><small>'+escapeHtml(descriptions[c.id])+'</small></span>'+
+   '<span class="discipline-count">'+count+' curated sources <span aria-hidden="true">↗</span></span></button>';
  }).join('');
 }
 function filterChips(){
@@ -74,12 +85,16 @@ function resourceCard(item){
  const id=escapeHtml(item.id),name=escapeHtml(item.title),url=escapeHtml(item.url);
  const tag=escapeHtml(item.tag||'Resource');
  const access=escapeHtml(item.access||'Check access conditions');
+ const initial=escapeHtml((item.title.trim().charAt(0)||'R').toUpperCase());
+ const hostname=escapeHtml(new URL(item.url).hostname.replace(/^www\./,''));
  return '<article class="resource-card">'+
-  '<div class="resource-top"><div class="resource-tags"><span class="resource-tag">'+escapeHtml(sourceName(item))+'</span><span class="resource-tag muted">'+tag+'</span></div>'+
+  '<div class="resource-top"><div class="resource-identity"><span class="resource-monogram" aria-hidden="true">'+initial+'</span><span class="resource-host">'+hostname+'</span></div>'+
   '<div class="resource-actions"><button type="button" class="favourite-button" data-action="favourite" data-id="'+id+'" aria-pressed="'+favorite+'" aria-label="'+(favorite?'Remove from favourites: ':'Add to favourites: ')+name+'">'+(favorite?'★':'☆')+'</button>'+
   (fromUser?'<button type="button" class="remove-button" data-action="remove" data-id="'+id+'" aria-label="Remove saved resource: '+name+'">×</button>':'')+
-  '</div></div><h3>'+name+'</h3><p>'+escapeHtml(item.desc||'Explore this learning resource on its original website.')+'</p>'+
-  '<div class="resource-bottom"><small>'+access+'</small><a href="'+url+'" target="_blank" rel="noopener noreferrer" data-action="open" data-id="'+id+'" aria-label="Open '+name+' in a new tab">Visit source ↗</a></div></article>';
+  '</div></div>'+
+  '<div class="resource-tags"><span class="resource-tag">'+escapeHtml(sourceName(item))+'</span><span class="resource-tag muted">'+tag+'</span></div>'+
+  '<h3>'+name+'</h3><p>'+escapeHtml(item.desc||'Explore this learning resource on its original website.')+'</p>'+
+  '<div class="resource-bottom"><small>'+access+'</small><a href="'+url+'" target="_blank" rel="noopener noreferrer" data-action="open" data-id="'+id+'" aria-label="Open '+name+' in a new tab">Visit resource <span aria-hidden="true">↗</span></a></div></article>';
 }
 function updateResults(scroll=false){
  const items=collection(),filtered=lib.filtered(state,items,active,query,sort);
@@ -98,7 +113,7 @@ function updateAll(){
 }
 function setFilter(id,scroll=true){
  if(!lib.categories.some(c=>c.id===id))id='all';
- active=id;query='';$('#resourceSearch').value='';
+ active=id;query='';$('#resourceSearch').value='';$('#heroSearch').value='';
  history.replaceState(null,'','#'+(id==='all'?'library':id));
  updateResults(scroll);
 }
@@ -166,14 +181,24 @@ document.addEventListener('click',event=>{
  }
 });
 $('#themeToggle').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyTheme();save()});
-$('#resourceSearch').addEventListener('input',event=>{query=event.target.value.trim();updateResults()});
+$('#resourceSearch').addEventListener('input',event=>{query=event.target.value.trim();$('#heroSearch').value=query;updateResults()});
+$('#heroSearch').addEventListener('input',event=>{
+ query=event.target.value.trim();
+ active='all';
+ $('#resourceSearch').value=query;
+ updateResults();
+});
+$('#heroSearch').addEventListener('keydown',event=>{
+ if(event.key==='Enter'){event.preventDefault();$('#resources').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+});
+$('#heroSearchSubmit').addEventListener('click',()=>$('#resources').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
 $('#sortResources').addEventListener('change',event=>{sort=event.target.value==='alphabetical'?'alphabetical':'recommended';save();updateResults()});
 $('#clearFilters').addEventListener('click',()=>setFilter('all',false));
 $('#addResourceForm').addEventListener('submit',event=>{event.preventDefault();addResource(event.target)});
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 window.addEventListener('hashchange',()=>{
  const requested=currentHash();
- if(requested!==active){active=requested;query='';$('#resourceSearch').value='';updateResults()}
+ if(requested!==active){active=requested;query='';$('#resourceSearch').value='';$('#heroSearch').value='';updateResults()}
 });
 document.addEventListener('keydown',event=>{
  if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!(event.target instanceof HTMLInputElement)&&!(event.target instanceof HTMLTextAreaElement)&&!dialog.open){

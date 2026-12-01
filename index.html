@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f9fd">
   <meta name="description" content="Desca Learning Resources — a curated, searchable directory of mathematics, academic English, SAT, psychometric assessments, and research resources.">
-  <title>Learning Resources — Desca</title>
+  <title>Desca Resources — Discover More, Learn Deeper</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="resources.css?v=109">
-  <script src="math-hub.js?v=109" defer></script>
-  <script src="sat-hub.js?v=109" defer></script>
-  <script src="psikotes-hub.js?v=109" defer></script>
-  <script src="english-resources.js?v=109" defer></script>
-  <script src="learning-library.js?v=109" defer></script>
-  <script src="resources-app.js?v=109" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="resources.css?v=110">
+  <script src="math-hub.js?v=110" defer></script>
+  <script src="sat-hub.js?v=110" defer></script>
+  <script src="psikotes-hub.js?v=110" defer></script>
+  <script src="english-resources.js?v=110" defer></script>
+  <script src="learning-library.js?v=110" defer></script>
+  <script src="resources-app.js?v=110" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#resources">Skip to resource explorer</a>
@@ -26,10 +26,10 @@
       <div class="header-inner">
         <a class="brand" href="#library" id="brandLink" aria-label="Desca Learning Resources home">
           <span class="brand-icon" aria-hidden="true">D<span class="brand-dot"></span></span>
-          <span class="brand-text"><strong>Desca <span>Resources</span></strong><small>A curated learning library</small></span>
+          <span class="brand-text"><strong>desca<span> / resources</span></strong><small>INDEPENDENT LEARNING DIRECTORY</small></span>
         </a>
         <div class="header-actions">
-          <a class="header-link" href="#resources">Explore resources</a>
+          <a class="header-link" href="#resources">Browse library</a>
           <button type="button" class="header-link saved-link" data-filter="saved" aria-label="Show favourite resources">Favourites <span id="headerSavedCount">0</span></button>
           <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Toggle colour theme">
             <span aria-hidden="true" id="themeGlyph">☾</span>
@@ -41,31 +41,42 @@
       <div class="container">
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-main">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> THE KNOWLEDGE COLLECTION</div>
-            <h1 id="hero-title">Learn without<br><em>the clutter.</em></h1>
-            <p>Explore thoughtfully curated resources in mathematics, academic English, examination preparation and independent research. Everything you need, in one place.</p>
-            <div class="hero-actions">
-              <a href="#resources" class="primary-link">Explore the collection <span aria-hidden="true">↗</span></a>
-              <button type="button" class="secondary-link" data-action="add">+ Add your own source</button>
-            </div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> AN OPEN DIRECTORY FOR CURIOUS MINDS</div>
+            <h1 id="hero-title">Discover more.<br><em>Learn deeper.</em></h1>
+            <p>A thoughtfully curated home for mathematics, language learning, assessments, and academic research. Less noise. Better discoveries.</p>
+            <label class="hero-search" for="heroSearch">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+              <input id="heroSearch" type="search" placeholder="What would you like to learn?" autocomplete="off" spellcheck="false" aria-label="Search the learning collection">
+              <button type="button" id="heroSearchSubmit" class="hero-search-arrow" aria-label="Show matching learning resources">↗</button>
+            </label>
+            <div class="hero-suggestions"><span>EXPLORE</span><button type="button" data-filter="math">Mathematics</button><button type="button" data-filter="english">English</button><button type="button" data-filter="research">Research & AI</button></div>
           </div>
-          <div class="hero-panel" aria-label="Resource collection overview">
-            <div class="hero-panel-top"><span>YOUR LEARNING DIRECTORY</span><span class="panel-orbit" aria-hidden="true">✳</span></div>
-            <div class="hero-numeral" id="totalResources">0<span>+</span></div>
-            <span class="hero-numeral-caption">Curated learning destinations</span>
-            <div class="hero-divider"></div>
-            <div class="hero-panel-bottom"><span><strong id="totalDisciplines">5</strong> Disciplines</span><span><strong id="totalFavourites">0</strong> Favourites</span></div>
+          <div class="hero-panel" aria-label="Learning collection overview">
+            <div class="hero-panel-top"><span class="panel-status"><span class="status-light"></span> YOUR KNOWLEDGE INDEX</span><span class="panel-orbit" aria-hidden="true">✳</span></div>
+            <div class="hero-orbit" aria-hidden="true">
+              <div class="orbit-ring orbit-one"></div><div class="orbit-ring orbit-two"></div>
+              <div class="orbit-core">∑</div>
+              <div class="orbit-tag tag-one">f(x)</div>
+              <div class="orbit-tag tag-two">Aa</div>
+              <div class="orbit-tag tag-three">∞</div>
+            </div>
+            <div class="hero-panel-content">
+              <div class="hero-numeral" id="totalResources">0<span>+</span></div>
+              <span class="hero-numeral-caption">curated learning resources</span>
+              <div class="hero-divider"></div>
+              <div class="hero-panel-bottom"><span><strong id="totalDisciplines">5</strong> disciplines</span><span><strong id="totalFavourites">0</strong> favourites</span></div>
+            </div>
           </div>
         </section>
         <section class="disciplines section-block" aria-labelledby="disciplines-heading">
           <div class="section-heading">
-            <div><span class="section-kicker">CHOOSE YOUR SUBJECT</span><h2 id="disciplines-heading">Explore by discipline</h2><p>One click takes you directly to the relevant resources.</p></div>
+            <div><span class="section-kicker">EXPLORE BY SUBJECT</span><h2 id="disciplines-heading">Where curiosity takes you.</h2><p>Five thoughtfully organised collections. Select a subject to begin exploring.</p></div>
           </div>
           <div class="discipline-grid" id="disciplineGrid"></div>
         </section>
         <section class="quick-section section-block" aria-labelledby="quick-heading">
           <div class="section-heading compact-heading">
-            <div><span class="section-kicker">PICK UP WHERE YOU LEFT OFF</span><h2 id="quick-heading">Your collection, at a glance</h2></div>
+            <div><span class="section-kicker">YOUR SHORTCUTS</span><h2 id="quick-heading">Make it yours.</h2></div>
           </div>
           <div class="quick-grid">
             <button class="quick-card" data-filter="advanced" type="button"><span class="quick-icon advanced" aria-hidden="true">∫</span><span><strong>Advanced study</strong><small>Graduate-level resources and research</small></span><span class="quick-arrow" aria-hidden="true">↗</span></button>
@@ -75,12 +86,12 @@
         </section>
         <section class="explorer section-block" id="resources" aria-labelledby="explorer-heading">
           <div class="section-heading explorer-heading">
-            <div><span class="section-kicker">THE RESOURCE EXPLORER</span><h2 id="explorer-heading">Find your next resource</h2><p>Browse by subject, search by topic, or open a favourite.</p></div>
+            <div><span class="section-kicker">THE DIRECTORY</span><h2 id="explorer-heading">Every resource. One library.</h2><p>A searchable collection selected for depth, relevance, and practical value.</p></div>
             <button type="button" class="add-small" data-action="add">+ Add resource</button>
           </div>
           <div class="search-row">
             <label class="search-box" for="resourceSearch"><span aria-hidden="true">⌕</span><input id="resourceSearch" type="search" placeholder="Search sources, concepts, and subjects…" autocomplete="off" spellcheck="false" aria-label="Search learning resources"><kbd>/</kbd></label>
-            <label class="sort-label" for="sortResources"><span>Sort by</span><select id="sortResources" aria-label="Sort resources"><option value="recommended">Recommended</option><option value="alphabetical">Title A–Z</option></select></label>
+            <label class="sort-label" for="sortResources"><span>ORDER</span><select id="sortResources" aria-label="Sort resources"><option value="recommended">Recommended</option><option value="alphabetical">Title A–Z</option></select></label>
           </div>
           <div class="filter-row" id="filterRow" role="group" aria-label="Resource categories"></div>
           <div class="result-row"><div><strong id="resultCount">0 resources</strong><span id="activeDescription">All disciplines</span></div><button type="button" id="clearFilters" class="clear-link" hidden>Clear filters</button></div>

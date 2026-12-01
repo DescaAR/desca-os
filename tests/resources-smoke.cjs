@@ -29,7 +29,7 @@ const html=fs.readFileSync('index.html','utf8');
 for(const file of ['resources.css?v=109','resources-app.js?v=109','english-resources.js?v=109','learning-library.js?v=109']){
  assert.ok(html.includes(file),'Missing learning-only asset: '+file);
 }
-for(const legacy of ['app.js?v=','Log Activity','Postgraduate Preparation','data-route="goals"','id="sideNav"']){
+for(const legacy of ['src="app.js?v=','Log Activity','Postgraduate Preparation','data-route="goals"','id="sideNav"']){
  assert.ok(!html.includes(legacy),'Retired productivity interface must not render: '+legacy);
 }
 const worker=fs.readFileSync('sw.js','utf8');

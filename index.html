@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f9fd">
+  <meta name="theme-color" content="#f6f8fc">
   <meta name="description" content="Desca Learning Resources — a curated, searchable directory of mathematics, academic English, SAT, psychometric assessments, and research resources.">
   <title>Desca Resources — Discover More, Learn Deeper</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -11,13 +11,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="resources.css?v=110">
-  <script src="math-hub.js?v=110" defer></script>
-  <script src="sat-hub.js?v=110" defer></script>
-  <script src="psikotes-hub.js?v=110" defer></script>
-  <script src="english-resources.js?v=110" defer></script>
-  <script src="learning-library.js?v=110" defer></script>
-  <script src="resources-app.js?v=110" defer></script>
+  <link rel="stylesheet" href="resources.css?v=112">
+  <script src="math-hub.js?v=112" defer></script>
+  <script src="sat-hub.js?v=112" defer></script>
+  <script src="psikotes-hub.js?v=112" defer></script>
+  <script src="english-resources.js?v=112" defer></script>
+  <script src="learning-library.js?v=112" defer></script>
+  <script src="resources-app.js?v=112" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#resources">Skip to resource explorer</a>
@@ -28,8 +28,9 @@
           <span class="brand-icon" aria-hidden="true">D<span class="brand-dot"></span></span>
           <span class="brand-text"><strong>desca<span> / resources</span></strong><small>INDEPENDENT LEARNING DIRECTORY</small></span>
         </a>
+        <nav class="subject-nav" aria-label="Learning disciplines" id="subjectNav"></nav>
         <div class="header-actions">
-          <a class="header-link" href="#resources">Browse library</a>
+          <button type="button" class="header-link" data-action="search" aria-label="Search the library">⌕ Search</button>
           <button type="button" class="header-link saved-link" data-filter="saved" aria-label="Show favourite resources">Favourites <span id="headerSavedCount">0</span></button>
           <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Toggle colour theme">
             <span aria-hidden="true" id="themeGlyph">☾</span>
@@ -68,6 +69,10 @@
             </div>
           </div>
         </section>
+        <section class="daily-section section-block" aria-labelledby="daily-title">
+          <div class="section-heading"><div><span class="section-kicker">DAILY DISCOVERY</span><h2 id="daily-title">Resource of the Day</h2><p>One curated source each day. Explore something new at your own pace.</p></div><span class="daily-date" id="dailyDate"></span></div>
+          <div id="dailyResource" class="daily-resource"></div>
+        </section>
         <section class="disciplines section-block" aria-labelledby="disciplines-heading">
           <div class="section-heading">
             <div><span class="section-kicker">EXPLORE BY SUBJECT</span><h2 id="disciplines-heading">Where curiosity takes you.</h2><p>Five thoughtfully organised collections. Select a subject to begin exploring.</p></div>
@@ -94,8 +99,18 @@
             <label class="sort-label" for="sortResources"><span>ORDER</span><select id="sortResources" aria-label="Sort resources"><option value="recommended">Recommended</option><option value="alphabetical">Title A–Z</option></select></label>
           </div>
           <div class="filter-row" id="filterRow" role="group" aria-label="Resource categories"></div>
+          <div class="catalogue-filters" aria-label="Refine search results">
+            <label>Topic / focus<select id="topicFilter"><option value="">All topics</option></select></label>
+            <label>Academic stage<select id="stageFilter"><option value="">All stages</option></select></label>
+            <label>Access conditions<select id="accessFilter"><option value="">All access conditions</option></select></label>
+            <button type="button" class="filter-reset" id="resetFacets">Reset filters</button>
+          </div>
           <div class="result-row"><div><strong id="resultCount">0 resources</strong><span id="activeDescription">All disciplines</span></div><button type="button" id="clearFilters" class="clear-link" hidden>Clear filters</button></div>
           <div class="resource-grid" id="resourceGrid" aria-live="polite" aria-relevant="additions text"></div>
+        </section>
+        <section class="companion-section section-block" aria-labelledby="companion-title">
+          <div><span class="section-kicker">CONNECTED LEARNING</span><h2 id="companion-title">DMath Learning</h2><p>Practise mathematical problem solving through the dedicated competition archive, from primary school to university.</p></div>
+          <a class="add-small companion-link" href="https://dmath-learning.vercel.app/" target="_blank" rel="noopener noreferrer">Explore DMath Learning ↗</a>
         </section>
         <footer class="footer">
           <div><strong>Desca Resources</strong><p>Knowledge deserves a simpler home.</p></div>
@@ -113,6 +128,10 @@
       <p class="dialog-message" id="formMessage" role="alert" hidden></p>
       <div class="dialog-actions"><button type="button" class="dialog-cancel" data-action="close">Cancel</button><button type="submit" class="dialog-save">Save resource</button></div>
     </form>
+  </dialog>
+  <dialog id="resourceDetails" class="add-dialog" aria-labelledby="detailsTitle">
+    <div class="dialog-heading"><div><span class="section-kicker">RESOURCE OVERVIEW</span><h2 id="detailsTitle"></h2></div><button type="button" class="dialog-close" data-action="close-details" aria-label="Close resource overview">×</button></div>
+    <div id="detailsBody"></div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>

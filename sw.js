@@ -1,6 +1,6 @@
 /* Offline caching for public learning-resource assets only. No reminders or background notifications. */
-const CACHE='desca-learning-resources-v112';
-const PRECACHE=['./','./index.html','./resources.css?v=112','./math-hub.js?v=112','./sat-hub.js?v=112','./psikotes-hub.js?v=112','./english-resources.js?v=112','./learning-library.js?v=112','./resources-app.js?v=112','./version.json','./manifest.webmanifest','./assets/favicon.svg'];
+const CACHE='desca-learning-resources-v113';
+const PRECACHE=['./','./index.html','./resources.css?v=113','./math-hub.js?v=113','./sat-hub.js?v=113','./psikotes-hub.js?v=113','./english-resources.js?v=113','./learning-library.js?v=113','./resources-app.js?v=113','./version.json','./manifest.webmanifest','./assets/favicon.svg'];
 self.addEventListener('install',event=>{
  self.skipWaiting();
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRECACHE)));

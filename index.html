@@ -1,74 +1,108 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#F5F7FB" />
-  <meta name="description" content="Desca OS — a refined learning library and personal workspace for advanced mathematics, academic English, SAT, psychometric reasoning, research, postgraduate preparation, and meaningful progress." />
-  <title>Desca OS — Track. Improve. Grow.</title>
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=72" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="ui-v21.css?v=108" />
-  <link rel="stylesheet" href="math-hub.css?v=108" />
-  <link rel="stylesheet" href="sat-hub.css?v=108" />
-  <link rel="stylesheet" href="psikotes-hub.css?v=108" />
-  <link rel="stylesheet" href="ui-optimizations.css?v=108" />
-  <link rel="stylesheet" href="learning-library.css?v=108" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f9fd">
+  <meta name="description" content="Desca Learning Resources — a curated, searchable directory of mathematics, academic English, SAT, psychometric assessments, and research resources.">
+  <title>Learning Resources — Desca</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="resources.css?v=109">
+  <script src="math-hub.js?v=109" defer></script>
+  <script src="sat-hub.js?v=109" defer></script>
+  <script src="psikotes-hub.js?v=109" defer></script>
+  <script src="english-resources.js?v=109" defer></script>
+  <script src="learning-library.js?v=109" defer></script>
+  <script src="resources-app.js?v=109" defer></script>
 </head>
 <body>
-  <div class="app-shell" id="appShell">
-    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
-      <div class="brand-wrap">
-        <button class="brand" data-route="today" aria-label="Open Home">
-          <span class="brand-mark">D</span>
-          <span class="brand-copy"><strong>Desca OS</strong><small>Learn. Track. Grow.</small></span>
-        </button>
-        <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="Collapse sidebar" aria-label="Collapse sidebar">←</button>
+  <a class="skip-link" href="#resources">Skip to resource explorer</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#library" id="brandLink" aria-label="Desca Learning Resources home">
+          <span class="brand-icon" aria-hidden="true">D<span class="brand-dot"></span></span>
+          <span class="brand-text"><strong>Desca <span>Resources</span></strong><small>A curated learning library</small></span>
+        </a>
+        <div class="header-actions">
+          <a class="header-link" href="#resources">Explore resources</a>
+          <button type="button" class="header-link saved-link" data-filter="saved" aria-label="Show favourite resources">Favourites <span id="headerSavedCount">0</span></button>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Toggle colour theme">
+            <span aria-hidden="true" id="themeGlyph">☾</span>
+          </button>
+        </div>
       </div>
-      <nav id="sideNav"></nav>
-      <div class="sidebar-footer">
-        <div class="mini-level">
-          <div class="mini-level-top"><span>Level <b id="sideLevel">1</b></span><span id="sideXP">0 XP</span></div>
-          <div class="progress-line"><span id="sideXPBar"></span></div>
-        </div>
-        <button class="profile-chip" data-route="settings"><span class="avatar">DA</span><span><b>Desca</b><small>Personal workspace</small></span></button>
+    </header>
+    <main id="main">
+      <div class="container">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-main">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> THE KNOWLEDGE COLLECTION</div>
+            <h1 id="hero-title">Learn without<br><em>the clutter.</em></h1>
+            <p>Explore thoughtfully curated resources in mathematics, academic English, examination preparation and independent research. Everything you need, in one place.</p>
+            <div class="hero-actions">
+              <a href="#resources" class="primary-link">Explore the collection <span aria-hidden="true">↗</span></a>
+              <button type="button" class="secondary-link" data-action="add">+ Add your own source</button>
+            </div>
+          </div>
+          <div class="hero-panel" aria-label="Resource collection overview">
+            <div class="hero-panel-top"><span>YOUR LEARNING DIRECTORY</span><span class="panel-orbit" aria-hidden="true">✳</span></div>
+            <div class="hero-numeral" id="totalResources">0<span>+</span></div>
+            <span class="hero-numeral-caption">Curated learning destinations</span>
+            <div class="hero-divider"></div>
+            <div class="hero-panel-bottom"><span><strong id="totalDisciplines">5</strong> Disciplines</span><span><strong id="totalFavourites">0</strong> Favourites</span></div>
+          </div>
+        </section>
+        <section class="disciplines section-block" aria-labelledby="disciplines-heading">
+          <div class="section-heading">
+            <div><span class="section-kicker">CHOOSE YOUR SUBJECT</span><h2 id="disciplines-heading">Explore by discipline</h2><p>One click takes you directly to the relevant resources.</p></div>
+          </div>
+          <div class="discipline-grid" id="disciplineGrid"></div>
+        </section>
+        <section class="quick-section section-block" aria-labelledby="quick-heading">
+          <div class="section-heading compact-heading">
+            <div><span class="section-kicker">PICK UP WHERE YOU LEFT OFF</span><h2 id="quick-heading">Your collection, at a glance</h2></div>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-card" data-filter="advanced" type="button"><span class="quick-icon advanced" aria-hidden="true">∫</span><span><strong>Advanced study</strong><small>Graduate-level resources and research</small></span><span class="quick-arrow" aria-hidden="true">↗</span></button>
+            <button class="quick-card" data-filter="recent" type="button"><span class="quick-icon recent" aria-hidden="true">↗</span><span><strong>Recently opened</strong><small>Revisit sources you have used</small></span><span class="quick-arrow" aria-hidden="true">↗</span></button>
+            <button class="quick-card" data-filter="saved" type="button"><span class="quick-icon favourites" aria-hidden="true">★</span><span><strong>Your favourites</strong><small>Keep essential resources within reach</small></span><span class="quick-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+        <section class="explorer section-block" id="resources" aria-labelledby="explorer-heading">
+          <div class="section-heading explorer-heading">
+            <div><span class="section-kicker">THE RESOURCE EXPLORER</span><h2 id="explorer-heading">Find your next resource</h2><p>Browse by subject, search by topic, or open a favourite.</p></div>
+            <button type="button" class="add-small" data-action="add">+ Add resource</button>
+          </div>
+          <div class="search-row">
+            <label class="search-box" for="resourceSearch"><span aria-hidden="true">⌕</span><input id="resourceSearch" type="search" placeholder="Search sources, concepts, and subjects…" autocomplete="off" spellcheck="false" aria-label="Search learning resources"><kbd>/</kbd></label>
+            <label class="sort-label" for="sortResources"><span>Sort by</span><select id="sortResources" aria-label="Sort resources"><option value="recommended">Recommended</option><option value="alphabetical">Title A–Z</option></select></label>
+          </div>
+          <div class="filter-row" id="filterRow" role="group" aria-label="Resource categories"></div>
+          <div class="result-row"><div><strong id="resultCount">0 resources</strong><span id="activeDescription">All disciplines</span></div><button type="button" id="clearFilters" class="clear-link" hidden>Clear filters</button></div>
+          <div class="resource-grid" id="resourceGrid" aria-live="polite" aria-relevant="additions text"></div>
+        </section>
+        <footer class="footer">
+          <div><strong>Desca Resources</strong><p>Knowledge deserves a simpler home.</p></div>
+          <p>Links open on their providers' websites. Access conditions may change.<br>Favourites and personal links are stored locally in this browser.</p>
+        </footer>
       </div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
-        <div>
-          <button class="mobile-menu icon-btn" id="mobileMenu" aria-label="Open main navigation">☰</button>
-          <div class="crumb" id="crumb">Home</div>
-        </div>
-        <div class="top-actions">
-          <button class="guide-top-btn" data-act="openPageGuide" aria-label="Open page guide"><span>?</span><b>Guide</b></button>
-          <button class="search-btn" id="searchOpen"><span>⌕</span><span class="search-label">Search Desca OS</span><kbd>⌘ K</kbd></button>
-          <button class="icon-btn notification-bell" id="notificationBell" aria-label="Notifications" title="Notifications"><span aria-hidden="true">◦</span><b id="notificationBadge" hidden></b></button>
-          <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme" title="Toggle colour theme">☾</button>
-          <button class="btn btn-primary" id="quickAdd">＋ Log Activity</button>
-        </div>
-      </header>
-      <div class="page" id="page"></div>
     </main>
-    <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation"></nav>
-    <button class="mobile-fab" id="mobileFab" aria-label="Log activity">＋</button>
   </div>
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section>
-  </div>
-  <div class="page-guide-backdrop" id="pageGuideBackdrop" data-act="closePageGuide" hidden></div>
-  <aside class="page-guide-drawer" id="pageGuideDrawer" aria-label="Page guide" hidden></aside>
-  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
-  <script src="runtime-guard.js?v=108" defer></script>
-  <script src="modules/growth-utils.js?v=72" defer></script>
-  <script src="math-hub.js?v=108" defer></script>
-  <script src="sat-hub.js?v=108" defer></script>
-  <script src="psikotes-hub.js?v=108" defer></script>
-  <script src="learning-library.js?v=108" defer></script>
-  <script src="app.js?v=108" defer></script>
+  <dialog id="addDialog" class="add-dialog" aria-labelledby="addTitle">
+    <form method="dialog" id="addResourceForm">
+      <div class="dialog-heading"><div><span class="section-kicker">YOUR OWN COLLECTION</span><h2 id="addTitle">Save a learning resource</h2><p>Just a name and a link; everything else is optional.</p></div><button type="button" class="dialog-close" data-action="close" aria-label="Close dialog">×</button></div>
+      <label class="dialog-field">Resource name<input name="title" type="text" minlength="2" maxlength="90" placeholder="e.g. Lecture notes in real analysis" required></label>
+      <label class="dialog-field">Website address<input name="url" type="url" placeholder="https://example.edu/" required></label>
+      <label class="dialog-field">Discipline<select name="category" id="customCategory"><option value="math">Mathematics</option><option value="english">English Language</option><option value="sat">Digital SAT</option><option value="psikotes">Psychometric Tests</option><option value="research">Research & AI</option></select></label>
+      <p class="dialog-message" id="formMessage" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="dialog-cancel" data-action="close">Cancel</button><button type="submit" class="dialog-save">Save resource</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

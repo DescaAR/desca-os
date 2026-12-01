@@ -74,7 +74,7 @@ try{
  await page.locator('.filter-chip[data-filter="mine"]').click();
  assert.ok((await page.locator('#resourceGrid').innerText()).includes('Existing Personal Resource'));
  // Add new resource with minimal manual fields.
- await page.locator('.add-small').click();
+ await page.locator('#resources [data-action="add"]').click();
  await page.locator('#addDialog [name="title"]').fill('New Mathematics Collection');
  await page.locator('#addDialog [name="url"]').fill('https://example.org/learning');
  await page.locator('#addDialog select').selectOption('math');

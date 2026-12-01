@@ -327,3 +327,81 @@ html[data-theme=dark] .dialog-field input,html[data-theme=dark] .dialog-field se
  .hero-search-arrow,.discipline-card,.quick-card,.resource-card,.theme-toggle,.discipline-arrow{transition:none!important}
  .hero-search-arrow:hover,.discipline-card:hover,.quick-card:hover,.resource-card:hover,.theme-toggle:hover{transform:none!important}
 }
+
+/* v111 — DMath Learning shared palette, sourced from modern-ui.css and experience-ui.css.
+   Keep Desca's v110 layout; unify the visual identity across both products. */
+:root{
+ --dm-deep:#081f46;--dm-navy:#10366e;--dm-blue:#176be8;--dm-cyan:#18addd;
+ --dm-paper:#f6f8fc;--dm-paper-deep:#eef3f9;--dm-ink:#101b34;--dm-line:#e4ebf3;
+ --bg:var(--dm-paper);--surface:#ffffff;--subtle:#f6f9fe;--text:#20304d;
+ --muted:#586c89;--line:#dbe6f5;--accent:var(--dm-blue);--accent-hover:#10366e;
+ --accent-soft:#eff5fb;--focus:rgba(23,107,232,.42);
+ --shadow:0 20px 64px rgba(20,42,79,.065);
+}
+html[data-theme=dark]{
+ --dm-deep:#d6e6ff;--dm-navy:#90b8ff;--dm-blue:#77aeff;--dm-cyan:#6cdff4;
+ --dm-paper:#0b1526;--dm-paper-deep:#111f35;--dm-ink:#f0f6ff;--dm-line:#26364e;
+ --bg:var(--dm-paper);--surface:#0c1930;--subtle:#132441;--text:#e5eefc;
+ --muted:#a0b4d1;--line:#294263;--accent:var(--dm-blue);--accent-hover:#6cdff4;
+ --accent-soft:#132441;--focus:rgba(119,174,255,.48);
+ --shadow:0 18px 50px rgba(0,0,0,.17);
+}
+::selection{background:rgba(72,143,243,.24)}
+.site-header,html[data-theme=dark] .site-header{background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom-color:var(--dm-line)}
+.brand-icon,html[data-theme=dark] .brand-icon{background:#10366e;color:#fff;box-shadow:0 7px 18px rgba(16,54,110,.16)}
+.brand-dot{background:#6cdff4}
+.brand-text strong span,html[data-theme=dark] .brand-text strong span{color:var(--muted)}
+.saved-link span,html[data-theme=dark] .saved-link span{background:var(--accent-soft);color:var(--accent)}
+.hero-main,html[data-theme=dark] .hero-main{background:radial-gradient(ellipse at 91% -18%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 49%),linear-gradient(146deg,var(--surface) 62%,var(--subtle));border-color:var(--line)}
+.hero-main::before{border-color:color-mix(in srgb,var(--accent) 12%,transparent)}
+.eyebrow,html[data-theme=dark] .eyebrow,.section-kicker{color:var(--accent)}
+.eyebrow-dot{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}
+.hero h1,html[data-theme=dark] .hero h1{color:var(--dm-deep)}
+.hero h1 em,html[data-theme=dark] .hero h1 em{background-image:linear-gradient(105deg,var(--dm-blue),var(--dm-cyan));background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero-main>p,html[data-theme=dark] .hero-main>p{color:var(--muted)}
+.hero-search,html[data-theme=dark] .hero-search{background:var(--surface);border-color:var(--line);box-shadow:0 12px 30px rgba(16,54,110,.06)}
+.hero-search:focus-within,.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.hero-search input,html[data-theme=dark] .hero-search input{color:var(--text)}
+.hero-search input::placeholder,html[data-theme=dark] .hero-search input::placeholder,.hero-search svg,html[data-theme=dark] .hero-search svg{color:var(--muted)}
+.hero-search-arrow,.add-small,html[data-theme=dark] .add-small,.dialog-save{background:#176be8;border-color:#176be8;color:#fff;box-shadow:0 8px 20px rgba(18,94,218,.17)}
+.hero-search-arrow:hover,.add-small:hover,.dialog-save:hover{background:#10366e;border-color:#10366e;color:#fff}
+.hero-suggestions>span,html[data-theme=dark] .hero-suggestions>span{color:var(--muted)}
+.hero-suggestions button,html[data-theme=dark] .hero-suggestions button{background:var(--subtle);border-color:var(--line);color:var(--muted)}
+.hero-suggestions button:hover,html[data-theme=dark] .hero-suggestions button:hover{background:#176be8;border-color:#176be8;color:white}
+.hero-panel,html[data-theme=dark] .hero-panel{background:radial-gradient(ellipse at 82% 36%,rgba(56,126,227,.25),transparent 42%),radial-gradient(ellipse at 5% 15%,rgba(38,190,194,.12),transparent 35%),linear-gradient(130deg,#081729 0%,#0a1c35 55%,#0a2240 100%);border-color:#294263}
+.hero-panel::before{background-image:linear-gradient(rgba(178,205,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(178,205,255,.07) 1px,transparent 1px)}
+.panel-status,.hero-panel-bottom,.hero-numeral-caption{color:#c7d6ea}
+.panel-orbit,.hero-numeral span{color:#6cdff4}
+.status-light{background:#6cdff4;box-shadow:0 0 0 5px rgba(108,223,244,.12)}
+.orbit-ring{border-color:rgba(144,184,255,.25)}
+.orbit-one::after{background:#6cdff4;box-shadow:0 0 17px rgba(108,223,244,.55)}
+.orbit-core{background:linear-gradient(155deg,#2867e8,#10366e);border-color:rgba(144,184,255,.45);box-shadow:0 20px 46px rgba(6,27,62,.32)}
+.orbit-tag{background:rgba(119,174,255,.12);border-color:rgba(144,184,255,.28);color:#d6e6ff}
+.discipline-card,html[data-theme=dark] .discipline-card{background:linear-gradient(135deg,var(--surface),var(--subtle));border-color:var(--line);color:var(--text)}
+.discipline-math,html[data-theme=dark] .discipline-math{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--subtle))}
+.discipline-english,html[data-theme=dark] .discipline-english{background:linear-gradient(135deg,color-mix(in srgb,var(--dm-cyan) 9%,var(--surface)),var(--subtle))}
+.discipline-research,html[data-theme=dark] .discipline-research{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--subtle))}
+.discipline-card-top,.discipline-card small,.discipline-count,html[data-theme=dark] .discipline-card-top,html[data-theme=dark] .discipline-card small,html[data-theme=dark] .discipline-count{color:var(--muted)}
+.discipline-count{border-color:var(--line)}
+.discipline-arrow,html[data-theme=dark] .discipline-arrow{background:var(--surface);color:var(--accent);border-color:var(--line)}
+.discipline-card .discipline-glyph,html[data-theme=dark] .discipline-card .discipline-glyph{color:var(--accent)!important}
+.discipline-english .discipline-glyph,html[data-theme=dark] .discipline-english .discipline-glyph{color:var(--dm-cyan)!important}
+.discipline-card:hover,.quick-card:hover,.resource-card:hover,html[data-theme=dark] .resource-card:hover{border-color:var(--accent);box-shadow:0 14px 36px rgba(6,27,62,.08)}
+.quick-icon,.quick-icon.recent,.quick-icon.favourites,html[data-theme=dark] .quick-icon.advanced,html[data-theme=dark] .quick-icon.recent,html[data-theme=dark] .quick-icon.favourites{background:var(--accent-soft);color:var(--accent)}
+.explorer,html[data-theme=dark] .explorer,.resource-card,html[data-theme=dark] .resource-card{background:var(--surface);border-color:var(--line)}
+.search-box,.sort-label,html[data-theme=dark] .search-box,html[data-theme=dark] .sort-label{background:var(--subtle)}
+.search-box input::placeholder,html[data-theme=dark] .search-box input::placeholder{color:var(--muted)}
+.filter-chip,html[data-theme=dark] .filter-chip{background:var(--subtle);border-color:var(--line)}
+.filter-chip[aria-pressed=true],html[data-theme=dark] .filter-chip[aria-pressed=true]{background:#176be8;border-color:#176be8;color:#fff;box-shadow:0 5px 13px rgba(23,107,232,.14)}
+.filter-chip:hover,html[data-theme=dark] .filter-chip:hover{border-color:var(--accent);color:var(--accent)}
+.filter-chip[aria-pressed=true]:hover,html[data-theme=dark] .filter-chip[aria-pressed=true]:hover{color:#fff}
+.resource-card .resource-monogram,html[data-theme=dark] .resource-card .resource-monogram{background:var(--accent-soft);color:var(--accent)}
+.resource-tag,html[data-theme=dark] .resource-tag{background:var(--accent-soft);color:var(--accent)}
+.resource-tag.muted,html[data-theme=dark] .resource-tag.muted{background:var(--subtle);color:var(--muted)}
+.resource-bottom a,html[data-theme=dark] .resource-bottom a{color:var(--accent)}
+.resource-bottom a:hover,html[data-theme=dark] .resource-bottom a:hover{color:var(--accent-hover)}
+.favourite-button[aria-pressed=true],html[data-theme=dark] .favourite-button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.empty-state,html[data-theme=dark] .empty-state{background:var(--subtle);border-color:var(--line)}
+.add-dialog,html[data-theme=dark] .add-dialog{background:var(--surface)}
+.dialog-field input,.dialog-field select,html[data-theme=dark] .dialog-field input,html[data-theme=dark] .dialog-field select{background:var(--subtle)}
+.dialog-message{color:#ef4444}

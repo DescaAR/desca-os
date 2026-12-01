@@ -46,7 +46,7 @@ function applyTheme(){
  const toggle=$('#themeToggle');
  toggle.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');
  $('#themeGlyph').textContent=theme==='dark'?'☀':'☾';
- const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#0c1220':'#f6f7fb';
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#061B3E':'#F3F7FB';
 }
 function catalogueStats(items){
  $('#totalResources').firstChild.textContent=String(items.length);

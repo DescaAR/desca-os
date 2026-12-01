@@ -1,7 +1,7 @@
 {
-  "app": "Desca OS",
-  "build": 108,
-  "version": "108",
-  "released": "2026-10-28",
-  "notes": "Comprehensive English interface audit across Goals, Home, Forms, Focus, Finance and Work; accessibility copy and UI language regression safeguards"
+  "app": "Desca Learning Resources",
+  "build": 109,
+  "version": "109",
+  "released": "2026-12-02",
+  "notes": "Replaced Desca OS dashboard with a focused standalone learning-resource directory; preserved bookmarked resources and introduced a lightweight, accessible interface."
 }

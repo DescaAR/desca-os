@@ -1,7 +1,7 @@
 {
   "app": "Desca Learning Resources",
-  "build": 110,
-  "version": "110",
+  "build": 111,
+  "version": "111",
   "released": "2026-12-02",
-  "notes": "Premium editorial and bento redesign; integrated hero search, redesigned resource cards, refined light/dark palettes and responsive mobile layout."
+  "notes": "Unified light and dark colour palette with DMath Learning's modern-ui and experience-ui design tokens, retaining the v110 layout."
 }

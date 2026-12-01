@@ -16,7 +16,7 @@ The original Mathematics, SAT and Psychometric site catalogues remain in `math-h
 
 ## Features
 
-Search resources instantly, filter by discipline, choose Advanced Study, view recently visited sources, save favourites, and add your own website in three fields. All navigation remains on a single page, with a responsive layout and light/dark appearance.
+Navigate directly by discipline; discover a daily curated resource; search by topic, academic stage and access conditions; inspect full resource overviews; choose Advanced Study, view recently visited sources, save favourites, and add your own website in three fields. DMath Learning remains the dedicated companion competition archive. All navigation remains on a single page, with a responsive layout and light/dark appearance.
 
 No task lists, productivity dashboard, schedule, finance tracker, work log, prayer tracker, Pomodoro timer, goal tracker, reminders, notification requests, or calendar integrations appear in the new application.
 

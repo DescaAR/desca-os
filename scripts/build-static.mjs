@@ -3,7 +3,7 @@ import {mkdir,cp,readFile,writeFile,rm,stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {transform} from 'esbuild';
 
-const build=111,out='dist';
+const build=112,out='dist';
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 const files=['index.html','sw.js','manifest.webmanifest','version.json','math-hub.js','sat-hub.js','psikotes-hub.js','english-resources.js','learning-library.js'];

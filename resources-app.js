@@ -154,7 +154,7 @@ function updateAll(){
 function setFilter(id,scroll=true){
  if(!lib.categories.some(c=>c.id===id))id='all';
  active=id;query='';resetFacets();$('#resourceSearch').value='';$('#heroSearch').value='';
- history.replaceState(null,'','#'+(id==='all'?'library':id));
+ const hash='#'+(id==='all'?'library':id);if(location.hash!==hash)history.pushState(null,'',hash);
  updateResults(scroll);
 }
 function currentHash(){
@@ -193,7 +193,9 @@ document.addEventListener('click',event=>{
  const target=event.target.closest('[data-filter],[data-action]');
  if(!target)return;
  if(target.dataset.filter){
-  event.preventDefault();setFilter(target.dataset.filter);return
+  event.preventDefault();
+  if(target.dataset.filter==='all'&&target.classList.contains('subject-nav-link')){setFilter('all',false);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+  setFilter(target.dataset.filter);return
  }
  const action=target.dataset.action,id=target.dataset.id;
  if(action==='open'){

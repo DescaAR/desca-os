@@ -19,6 +19,13 @@ try{
  await page.locator('.resource-card').first().waitFor();
  assert.equal(await page.locator('html').getAttribute('lang'),'en');
  assert.equal(await page.locator('.discipline-card').count(),5,'Five learning disciplines should be available');
+ const typography=await page.evaluate(()=>({body:getComputedStyle(document.body).fontFamily,hero:getComputedStyle(document.querySelector('.hero h1')).fontFamily,card:getComputedStyle(document.querySelector('.resource-card h3')).fontFamily,nav:getComputedStyle(document.querySelector('.subject-nav-link')).fontFamily,button:getComputedStyle(document.querySelector('.add-small')).fontFamily}));
+ for(const [part,font] of Object.entries(typography))assert.ok(font.includes('Plus Jakarta Sans')&&!font.includes('Manrope')&&!font.includes('DM Sans'),'DMath typography mismatch for '+part+': '+font);
+ assert.equal(await page.locator('.hero-panel .discipline-card').count(),5,'Homepage index should expose all five subjects');
+ assert.equal(await page.locator('.catalogue-sidebar').count(),1);
+ assert.equal(await page.locator('.resource-grid').evaluate(el=>getComputedStyle(el).display),'block','Catalogue should use the editorial list layout');
+ assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(243, 247, 251)','DMath active light background');
+
  assert.equal(await page.locator('#subjectNav .subject-nav-link').count(),7,'Navigation must expose home, five subjects and saved resources');
  const daily=await page.locator('#dailyResource h3').innerText();
  assert.ok(daily.length>0,'Daily discovery should display a curated resource');

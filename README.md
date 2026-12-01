@@ -1,6 +1,6 @@
 # Desca Learning Resources
 
-A focused, single-page directory for discovering and saving high-quality learning resources. This website replaces the previous Desca OS dashboard without deleting existing browser records or Git history.
+A modern, editorial-style learning directory for discovering and saving high-quality resources. Its responsive bento interface places search at the forefront, with elegant subject cards and a refined light/dark palette. This website replaces the previous Desca OS dashboard without deleting existing browser records or Git history.
 
 **[Open the website](https://descaar.github.io/desca-os/)**
 

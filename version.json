@@ -1,7 +1,7 @@
 {
   "app": "Desca Learning Resources",
-  "build": 109,
-  "version": "109",
+  "build": 110,
+  "version": "110",
   "released": "2026-12-02",
-  "notes": "Replaced Desca OS dashboard with a focused standalone learning-resource directory; preserved bookmarked resources and introduced a lightweight, accessible interface."
+  "notes": "Premium editorial and bento redesign; integrated hero search, redesigned resource cards, refined light/dark palettes and responsive mobile layout."
 }

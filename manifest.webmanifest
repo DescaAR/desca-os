@@ -1,7 +1,7 @@
 {
   "name": "Desca Learning Resources",
   "short_name": "Desca Resources",
-  "description": "A curated collection of mathematics, English, SAT, psychometric, and academic research resources.",
+  "description": "A curated collection of mathematics, English, SAT, psychometric, academic research, and music resources.",
   "start_url": "./#library",
   "display": "standalone",
   "background_color": "#F3F7FB",

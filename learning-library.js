@@ -8,12 +8,13 @@ const CATEGORIES=[
  {id:'sat',label:'SAT',icon:'SAT',route:'sat'},
  {id:'psikotes',label:'Psychometric Tests',icon:'Ψ',route:'psikotes'},
  {id:'research',label:'Research & AI',icon:'⌘',route:'research'},
+ {id:'music',label:'Music',icon:'♫',route:'music'},
  {id:'advanced',label:'Advanced Study',icon:'∫'},
  {id:'recent',label:'Recently Opened',icon:'↗'},
  {id:'saved',label:'Favourites',icon:'★'},
  {id:'mine',label:'My Resources',icon:'+'}
 ];
-const SUBJECTS=['math','english','sat','psikotes','research'];
+const SUBJECTS=['math','english','sat','psikotes','research','music'];
 const normalizeUrl=url=>{
  try{const u=new URL(String(url||'').trim());if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return'';return u.href}catch{return''}
 };
@@ -29,6 +30,10 @@ function catalog(S,englishCatalog=[]){
  for(const s of (S?.english?.sites?.length?S.english.sites:englishCatalog)){
   add(row('english:'+s.id,s.title||s.name,s.url,'english','english',s.skill||'English',s.description||(s.useCases||[]).join(' · '),s.tier==='core'?'Primary Resource':'Check Access Terms',s.tier==='core'));
  }
+ // Curated additions remain available even when the previous English catalogue is personalised.
+ add(row('english:test-english','Test-English','https://test-english.com/','english','english','English Proficiency','Level-based grammar, vocabulary, listening, reading, writing and examination practice, with exercises and answer feedback.','Check Access Terms',true));
+ add(row('english:ielts-practice-online','IELTS Practice Online','https://ieltspracticeonline.com/','english','english','IELTS Preparation','Practice materials for all four IELTS skills, including sample responses, vocabulary, writing exercises and listening and reading tests.','Check Access Terms',true));
+ add(row('music:chordify','Chordify','https://chordify.net/','music','music','Guitar & Piano','Discover song chords and practise playing along on guitar, piano, ukulele or mandolin. Premium features include looping, capo and transposition.','Free / Premium',true));
  for(const s of globalThis.DescaSatHub?.sites||[]){
   add(row('sat:'+s.id,s.name,s.url,'sat','sat',s.label||s.kind,s.desc,s.cost||'Check Access Terms',s.featured));
  }

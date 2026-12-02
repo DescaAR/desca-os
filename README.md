@@ -14,6 +14,8 @@ A modern, editorial-style learning directory for discovering and saving high-qua
 
 The original Mathematics, SAT and Psychometric site catalogues remain in `math-hub.js`, `sat-hub.js`, and `psikotes-hub.js`. The 37 English websites from the previous application are preserved separately in `english-resources.js`. The `learning-library.js` catalogue consolidates and de-duplicates these collections.
 
+- **Music:** chord-based instrumental practice for guitar, piano and other instruments.
+
 ## Features
 
 Navigate directly by discipline; discover a daily curated resource; search by topic, academic stage and access conditions; inspect full resource overviews; choose Advanced Study, view recently visited sources, save favourites, and add your own website in three fields. DMath Learning remains the dedicated companion competition archive. All navigation remains on a single page, with a responsive layout and light/dark appearance.

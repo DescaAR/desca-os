@@ -1,7 +1,7 @@
 {
   "app": "Desca Learning Resources",
-  "build": 113,
-  "version": "113",
+  "build": 114,
+  "version": "114",
   "released": "2026-12-02",
-  "notes": "Shared visual identity with DMath Learning's active competition stylesheet: unified font family, typography, official navy/blue palette, compact discipline index and editorial catalogue."
+  "notes": "Added Chordify, Test-English and IELTS Practice Online; introduced Music as a sixth learning discipline."
 }

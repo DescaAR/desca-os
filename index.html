@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F3F7FB">
-  <meta name="description" content="Desca Learning Resources — a curated, searchable directory of mathematics, academic English, SAT, psychometric assessments, and research resources.">
+  <meta name="description" content="Desca Learning Resources — a curated, searchable directory of mathematics, academic English, SAT, psychometric assessments, research, and music resources.">
   <title>Desca Resources — Discover More, Learn Deeper</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="resources.css?v=113">
-  <script src="math-hub.js?v=113" defer></script>
-  <script src="sat-hub.js?v=113" defer></script>
-  <script src="psikotes-hub.js?v=113" defer></script>
-  <script src="english-resources.js?v=113" defer></script>
-  <script src="learning-library.js?v=113" defer></script>
-  <script src="resources-app.js?v=113" defer></script>
+  <link rel="stylesheet" href="resources.css?v=114">
+  <script src="math-hub.js?v=114" defer></script>
+  <script src="sat-hub.js?v=114" defer></script>
+  <script src="psikotes-hub.js?v=114" defer></script>
+  <script src="english-resources.js?v=114" defer></script>
+  <script src="learning-library.js?v=114" defer></script>
+  <script src="resources-app.js?v=114" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#resources">Skip to resource explorer</a>
@@ -44,7 +44,7 @@
           <div class="hero-main">
             <div class="eyebrow"><span class="eyebrow-dot"></span> AN OPEN DIRECTORY FOR CURIOUS MINDS</div>
             <h1 id="hero-title">Discover more.<br><em>Learn deeper.</em></h1>
-            <p>A thoughtfully curated home for mathematics, language learning, assessments, and academic research. Less noise. Better discoveries.</p>
+            <p>A thoughtfully curated home for mathematics, language learning, assessments, academic research, and music. Less noise. Better discoveries.</p>
             <label class="hero-search" for="heroSearch">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
               <input id="heroSearch" type="search" placeholder="What would you like to learn?" autocomplete="off" spellcheck="false" aria-label="Search the learning collection">
@@ -56,7 +56,7 @@
             <div class="hero-panel-top"><span class="panel-status">LEARNING COLLECTION</span><span id="totalResources" class="index-total">0<span> sources</span></span></div>
             <h2>Choose a discipline</h2>
             <div class="discipline-grid" id="disciplineGrid"></div>
-            <div class="index-footer"><span><strong id="totalDisciplines">5</strong> disciplines · <strong id="totalFavourites">0</strong> favourites</span><button type="button" data-filter="all">View all resources →</button></div>
+            <div class="index-footer"><span><strong id="totalDisciplines">6</strong> disciplines · <strong id="totalFavourites">0</strong> favourites</span><button type="button" data-filter="all">View all resources →</button></div>
           </div>
         </section>
         <section class="daily-section section-block" aria-labelledby="daily-title">
@@ -109,7 +109,7 @@
       <div class="dialog-heading"><div><span class="section-kicker">YOUR OWN COLLECTION</span><h2 id="addTitle">Save a learning resource</h2><p>Just a name and a link; everything else is optional.</p></div><button type="button" class="dialog-close" data-action="close" aria-label="Close dialog">×</button></div>
       <label class="dialog-field">Resource name<input name="title" type="text" minlength="2" maxlength="90" placeholder="e.g. Lecture notes in real analysis" required></label>
       <label class="dialog-field">Website address<input name="url" type="url" placeholder="https://example.edu/" required></label>
-      <label class="dialog-field">Discipline<select name="category" id="customCategory"><option value="math">Mathematics</option><option value="english">English Language</option><option value="sat">Digital SAT</option><option value="psikotes">Psychometric Tests</option><option value="research">Research & AI</option></select></label>
+      <label class="dialog-field">Discipline<select name="category" id="customCategory"><option value="math">Mathematics</option><option value="english">English Language</option><option value="sat">Digital SAT</option><option value="psikotes">Psychometric Tests</option><option value="research">Research & AI</option><option value="music">Music</option></select></label>
       <p class="dialog-message" id="formMessage" role="alert" hidden></p>
       <div class="dialog-actions"><button type="button" class="dialog-cancel" data-action="close">Cancel</button><button type="submit" class="dialog-save">Save resource</button></div>
     </form>

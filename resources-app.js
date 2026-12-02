@@ -93,8 +93,8 @@ function catalogueStats(items){
  $('#headerSavedCount').textContent=String(fav);
 }
 function subjectGrid(items){
- const descriptions={math:'Proof, theory & discovery',english:'Language, fluency & expression',sat:'Examination preparation',psikotes:'Reasoning & cognitive aptitude',research:'Literature, ideas & inquiry'};
- const symbols={math:'∑',english:'EN',sat:'SAT',psikotes:'Ψ',research:'AI'};
+ const descriptions={math:'Proof, theory & discovery',english:'Language, fluency & expression',sat:'Examination preparation',psikotes:'Reasoning & cognitive aptitude',research:'Literature, ideas & inquiry',music:'Instrument practice & musicianship'};
+ const symbols={math:'∑',english:'EN',sat:'SAT',psikotes:'Ψ',research:'AI',music:'♫'};
  $('#disciplineGrid').innerHTML=subjects.map(c=>{
   const count=items.filter(item=>item.category===c.id).length;
   return '<button type="button" class="discipline-card discipline-'+escapeHtml(c.id)+'" data-filter="'+escapeHtml(c.id)+'"><span class="discipline-glyph" aria-hidden="true">'+escapeHtml(symbols[c.id])+'</span><span class="discipline-copy"><strong>'+escapeHtml(c.label)+'</strong><small>'+escapeHtml(descriptions[c.id])+'</small></span><span class="discipline-count">'+count+'<small>sources</small></span><span class="discipline-arrow" aria-hidden="true">›</span></button>';

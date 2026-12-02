@@ -18,15 +18,20 @@ try{
  await page.goto(origin+'#library',{waitUntil:'domcontentloaded'});
  await page.locator('.resource-card').first().waitFor();
  assert.equal(await page.locator('html').getAttribute('lang'),'en');
- assert.equal(await page.locator('.discipline-card').count(),5,'Five learning disciplines should be available');
+ assert.equal(await page.locator('.discipline-card').count(),6,'Six learning disciplines should be available');
  const typography=await page.evaluate(()=>({body:getComputedStyle(document.body).fontFamily,hero:getComputedStyle(document.querySelector('.hero h1')).fontFamily,card:getComputedStyle(document.querySelector('.resource-card h3')).fontFamily,nav:getComputedStyle(document.querySelector('.subject-nav-link')).fontFamily,button:getComputedStyle(document.querySelector('.add-small')).fontFamily}));
  for(const [part,font] of Object.entries(typography))assert.ok(font.includes('Plus Jakarta Sans')&&!font.includes('Manrope')&&!font.includes('DM Sans'),'DMath typography mismatch for '+part+': '+font);
- assert.equal(await page.locator('.hero-panel .discipline-card').count(),5,'Homepage index should expose all five subjects');
+ assert.equal(await page.locator('.hero-panel .discipline-card').count(),6,'Homepage index should expose all six subjects');
  assert.equal(await page.locator('.catalogue-sidebar').count(),1);
  assert.equal(await page.locator('.resource-grid').evaluate(el=>getComputedStyle(el).display),'block','Catalogue should use the editorial list layout');
  assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(243, 247, 251)','DMath active light background');
 
- assert.equal(await page.locator('#subjectNav .subject-nav-link').count(),7,'Navigation must expose home, five subjects and saved resources');
+ assert.equal(await page.locator('#subjectNav .subject-nav-link').count(),8,'Navigation must expose home, six subjects and saved resources');
+ await page.locator('#subjectNav [data-filter="music"]').click();
+ assert.ok((await page.locator('#resourceGrid').innerText()).includes('Chordify'));
+ await page.locator('#subjectNav [data-filter="english"]').click();
+ for(const title of ['Test-English','IELTS Practice Online'])assert.ok((await page.locator('#resourceGrid').innerText()).includes(title),'Missing resource with migrated state: '+title);
+ await page.locator('#subjectNav [data-filter="all"]').click();
  const daily=await page.locator('#dailyResource h3').innerText();
  assert.ok(daily.length>0,'Daily discovery should display a curated resource');
  assert.ok((await page.locator('#dailyDate').innerText()).length>0);
@@ -124,7 +129,7 @@ try{
  await page.locator('#resourceSearch').fill('Volingo');
  assert.ok((await page.locator('#resourceGrid').innerText()).includes('Volingo')||await page.locator('.resource-card').count()===0,'Mobile search must remain interactive');
  assert.equal(errors.length,0,'Unhandled browser errors: '+errors.join('; '));
- console.log('Browser smoke passed: five subjects, legacy migration, search, filtering, personal links, favourites, recents, themes and mobile layout.');
+ console.log('Browser smoke passed: six subjects, legacy migration, search, filtering, personal links, favourites, recents, themes and mobile layout.');
 }finally{
  await browser.close();
 }
